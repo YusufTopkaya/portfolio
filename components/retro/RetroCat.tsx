@@ -242,6 +242,10 @@ export function RetroCat() {
      layout can still shift while fonts load. */
   useEffect(() => {
     const update = () => {
+      // the boot animation transforms <body>, so fixed rects are bogus
+      // until it ends; measuring then parked the cat off-screen and its
+      // later jump back on-screen counted as a layout shift (CLS)
+      if (document.documentElement.classList.contains("crt-boot")) return;
       const perch = measurePerch();
       if (!perch) return;
       perchRef.current = perch;
@@ -249,6 +253,8 @@ export function RetroCat() {
     };
     update();
     const poll = window.setInterval(update, 1000);
+    // first real measurement lands right as the portal opens
+    const settle = window.setTimeout(update, BOOT_SETTLE_MS);
     // real resolution change (width): cancel whatever the cat is doing
     // and snap it back to its initial perch position. Height-only
     // changes are just the mobile URL bar collapsing on scroll — the
@@ -268,6 +274,7 @@ export function RetroCat() {
     window.addEventListener("resize", reset);
     return () => {
       window.clearInterval(poll);
+      window.clearTimeout(settle);
       window.removeEventListener("resize", reset);
     };
   }, [measurePerch, mode]);

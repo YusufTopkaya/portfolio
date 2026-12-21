@@ -45,35 +45,39 @@ export function GlitchImage({ src, alt }: GlitchImageProps) {
     return () => ro.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (reducedMotion) return;
-    let raf = 0;
-    let running = true;
-
+  // the frame loop runs only while hovered or decaying, never while idle
+  const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const startLoop = () => {
+    if (reducedMotion || raf.current) return;
     const tick = (now: number) => {
-      if (!running) return;
       const w = wave.current;
       w.phase = now / 1000;
       // ease amplitude toward target (in on hover, out on leave)
       w.amp += (w.target - w.amp) * 0.15;
-      // skip re-renders when fully idle
-      if (w.target > 0 || w.amp > 0.01) {
-        setFrame((f) => f + 1);
+      if (w.target === 0 && w.amp <= 0.01) {
+        w.amp = 0;
+        raf.current = 0;
+      } else {
+        raf.current = requestAnimationFrame(tick);
       }
-      raf = requestAnimationFrame(tick);
+      setFrame((f) => f + 1);
     };
+    raf.current = requestAnimationFrame(tick);
+  };
 
-    raf = requestAnimationFrame(tick);
-    return () => {
-      running = false;
-      cancelAnimationFrame(raf);
-    };
-  }, [reducedMotion]);
-
-  if (reducedMotion) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className="h-full w-full object-cover" />;
-  }
+  // the plain photo is always rendered (it is the LCP element and must not
+  // be swapped out after hydration); the slices overlay it only mid-effect
+  // eslint-disable-next-line @next/next/no-img-element
+  const photo = (
+    <img
+      src={src}
+      alt={alt}
+      fetchPriority="high"
+      draggable={false}
+      className="h-full w-full object-cover"
+    />
+  );
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -83,16 +87,17 @@ export function GlitchImage({ src, alt }: GlitchImageProps) {
 
   const { y, amp, phase } = wave.current;
   const active = amp > 0.15;
+  const sliced =
+    !reducedMotion && height > 0 && (amp > 0 || wave.current.target > 0);
 
   return (
     <div
       ref={containerRef}
-      role="img"
-      aria-label={alt}
       className="relative h-full w-full overflow-hidden"
       onMouseMove={handleMove}
       onMouseEnter={() => {
         wave.current.target = TARGET_AMPLITUDE;
+        startLoop();
       }}
       onMouseLeave={() => {
         wave.current.target = 0;
@@ -105,40 +110,40 @@ export function GlitchImage({ src, alt }: GlitchImageProps) {
           : undefined,
       }}
     >
-      {height === 0 ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" aria-hidden="true" className="h-full w-full object-cover" />
-      ) : (
-        Array.from({ length: SLICE_COUNT }, (_, i) => {
-          const center = (i + 0.5) / SLICE_COUNT;
-          const falloff = Math.exp(-((center - y) ** 2) / (2 * SIGMA ** 2));
-          const offset = amp * falloff * Math.sin(phase * 8 + i * 0.6);
-          // integer pixel band + 1px overlap onto the next band => no seams
-          const top = Math.floor((i * height) / SLICE_COUNT);
-          const sliceHeight =
-            Math.floor(((i + 1) * height) / SLICE_COUNT) - top + 1;
-          return (
-            <div
-              key={i}
-              className="absolute left-0 w-full overflow-hidden"
-              style={{
-                top,
-                height: sliceHeight,
-                transform: offset ? `translateX(${offset}px)` : undefined,
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="absolute left-0 w-full object-cover"
-                style={{ top: -top, height }}
-              />
-            </div>
-          );
-        })
+      {photo}
+      {sliced && (
+        <div aria-hidden="true" className="absolute inset-0 bg-background">
+          {Array.from({ length: SLICE_COUNT }, (_, i) => {
+            const center = (i + 0.5) / SLICE_COUNT;
+            const falloff = Math.exp(-((center - y) ** 2) / (2 * SIGMA ** 2));
+            const offset = amp * falloff * Math.sin(phase * 8 + i * 0.6);
+            // integer pixel band + 1px overlap onto the next band => no seams
+            const top = Math.floor((i * height) / SLICE_COUNT);
+            const sliceHeight =
+              Math.floor(((i + 1) * height) / SLICE_COUNT) - top + 1;
+            return (
+              <div
+                key={i}
+                className="absolute left-0 w-full overflow-hidden"
+                style={{
+                  top,
+                  height: sliceHeight,
+                  transform: offset ? `translateX(${offset}px)` : undefined,
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="absolute left-0 w-full object-cover"
+                  style={{ top: -top, height }}
+                />
+              </div>
+            );
+          })}
+        </div>
       )}
     </div>
   );

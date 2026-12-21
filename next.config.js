@@ -5,10 +5,22 @@ const withPWA = require("@ducanh2912/next-pwa").default({
   skipWaiting: true,
   // Exclude source maps and other unnecessary files
   buildExcludes: [/middleware-manifest\.json$/],
+  // game-only images load with the game, not at SW install
+  publicExcludes: ["!noprecache/**/*", "!images/twingo-*"],
   // NOTE: this next-pwa version only reads runtimeCaching from inside
   // workboxOptions — a top-level runtimeCaching is silently ignored and
   // the plugin's default rules are used instead.
   workboxOptions: {
+    // plugin defaults (exclude replaces them) + JS chunks: precaching them
+    // made SW install download every lazy chunk, the whole Twingo game
+    // included, before PLAY is ever pressed. The CacheFirst rule for
+    // /_next/static/*.js below caches chunks on demand instead.
+    exclude: [
+      /\/_next\/static\/.*(?<!\.p)\.woff2/,
+      /\.map$/,
+      /^manifest.*\.js$/,
+      /static\/chunks\/.*\.js$/,
+    ],
     runtimeCaching: [
     {
       urlPattern: /^https:\/\/fonts\.(?:gstatic|googleapis)\.com\/.*/i,
@@ -49,8 +61,8 @@ const withPWA = require("@ducanh2912/next-pwa").default({
       options: {
         cacheName: "next-static-js-assets",
         expiration: {
-          maxEntries: 32,
-          maxAgeSeconds: 24 * 60 * 60, // 1 day
+          maxEntries: 128, // the only JS cache now that chunks aren't precached
+          maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days: hashed, immutable files
         },
       },
     },
