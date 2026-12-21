@@ -96,7 +96,7 @@ export function CookieBanner({ gtmId, gaId, clarityId }: CookieBannerProps) {
               Clarity).{" "}
               <Link
                 href={`/${lang}/privacy`}
-                className="text-primary hover:underline whitespace-nowrap"
+                className="text-primary underline whitespace-nowrap"
               >
                 Privacy Policy
               </Link>
