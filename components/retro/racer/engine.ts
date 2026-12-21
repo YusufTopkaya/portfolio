@@ -27,7 +27,11 @@
 
 import { RACER_BRACKETS } from "./brackets";
 import type { NetCarState } from "./net";
-import { createRemoteCars, type RemoteCars } from "./remotes";
+import {
+  createRemoteCars,
+  type RemoteCars,
+  type RemoteCarView,
+} from "./remotes";
 
 export interface RacerInput {
   left: boolean;
@@ -1427,9 +1431,46 @@ function renderMirror(
   ctx.restore();
 }
 
+/** the 3D renderer's read-only view of the simulation (see world3d()) —
+    everything the WebGL scene needs that is not already on the segments */
+export interface World3DView {
+  segments: Segment[];
+  ringSlot: (absIdx: number) => number;
+  roadside: RoadsideSprite[];
+  curveGain: number;
+  hillGain: number;
+  canSpread: number;
+  /** same rule the pickup scan / 2D render use (taken, scarcity-hidden) */
+  pickupActive: (seg: Segment) => boolean;
+  /** peers' interpolated poses this frame (empty solo) */
+  remotes: RemoteCarView[];
+  ghosts: ReadonlySet<string>;
+  /** spectating (P2P): our own car is hidden, the camera rides the peer */
+  spectating: boolean;
+  /** the crest hop: 0..1 lift fraction while airborne */
+  air: number;
+  /** smoothed steering (-1..1) — the car model leans/yaws with it */
+  steer: number;
+  /** our own crossing cat (undefined while dormant/gone) */
+  cat?: { segIdx: number; x: number; dir: 1 | -1; front: boolean };
+  /** peers' crossing cats not yet consumed by us */
+  remoteCats: { s: number; x: number; d: 1 | -1 }[];
+  /** day/night: 0 noon .. 1 deep night, plus the sunset warmth 0..1 */
+  night: number;
+  sunset: number;
+  dayT: number;
+  /** sky gradient stops, zenith → horizon, as [r, g, b] 0-255 */
+  sky: [number, number, number][];
+}
+
 export interface RacerEngine {
   update(dt: number, input: RacerInput): void;
-  render(ctx: CanvasRenderingContext2D): void;
+  /** hudOnly: the 3D variant draws the world in WebGL — the 2D pass then
+      clears to transparent and paints the instruments/banners only */
+  render(ctx: CanvasRenderingContext2D, opts?: { hudOnly?: boolean }): void;
+  /** read-only snapshot for the 3D renderer (allocates a little — only
+      the 3D variant calls it, once per frame) */
+  world3d(): World3DView;
   /** re-fit the renderer to a new buffer size (device rotated mid-run):
       game state is kept, only the prebuilt backdrop layers are rebuilt */
   resize(width: number, height: number): void;
@@ -2894,7 +2935,26 @@ export function createEngine(opts: {
     hillOffset += playerSegment.curve * curveGain * speedPercent * dt * 3.5;
   }
 
-  function render(ctx: CanvasRenderingContext2D) {
+  // world-phase sink for the 3D variant's HUD-only pass: the world draw
+  // calls run unchanged against a 1x1 scratch canvas (everything clips
+  // away), so the HUD code below keeps every value it derives on the way
+  let sinkCtx: CanvasRenderingContext2D | null = null;
+  function render(
+    target: CanvasRenderingContext2D,
+    renderOpts?: { hudOnly?: boolean },
+  ) {
+    const hudOnly = renderOpts?.hudOnly === true;
+    let ctx = target;
+    if (hudOnly) {
+      target.clearRect(0, 0, width, height);
+      if (!sinkCtx) {
+        const c = document.createElement("canvas");
+        c.width = 1;
+        c.height = 1;
+        sinkCtx = c.getContext("2d");
+      }
+      if (sinkCtx) ctx = sinkCtx;
+    }
     const baseSegment = findSegment(state.position);
     const basePercent = (state.position % SEGMENT_LENGTH) / SEGMENT_LENGTH;
     const playerSegment = findSegment(state.position + PLAYER_Z);
@@ -4232,6 +4292,8 @@ export function createEngine(opts: {
       ctx.fillStyle = `rgba(226,112,58,${(0.07 * sunsetGlow).toFixed(3)})`;
       ctx.fillRect(0, 0, width, height);
     }
+    // 3D variant: the world phase ends here — instruments go to the HUD
+    ctx = target;
 
     // blind-zone markers: an object can be past the crest yet still
     // invisible — under the car sprite (chase), below the dash (cockpit)
@@ -4241,7 +4303,7 @@ export function createEngine(opts: {
     // amber "?", so the two never read as the same signal — colour-coded:
     // green = fuel, red = hole. Drawn after the ambient dim so it stays
     // legible at night — at this range it IS an instrument
-    if (blindObjs.length > 0) {
+    if (blindObjs.length > 0 && !hudOnly) {
       const coverTop = cockpitMode
         ? (dashGeom?.y ?? height)
         : (carRoofY ?? height);
@@ -4878,6 +4940,47 @@ export function createEngine(opts: {
   return {
     update,
     render,
+    world3d: () => {
+      const dayT = (state.time / DAY_LENGTH) % 1;
+      const sky = skyStateAt(dayT);
+      const views = remotes.size > 0 ? remotes.sample(nowMs()) : [];
+      const remoteCats: { s: number; x: number; d: 1 | -1 }[] = [];
+      if (catFrames) {
+        for (const v of views) {
+          const c = v.cat;
+          if (c && !consumedRemoteCats.has(c.s)) remoteCats.push(c);
+        }
+      }
+      return {
+        segments,
+        ringSlot,
+        roadside,
+        curveGain,
+        hillGain,
+        canSpread,
+        pickupActive,
+        remotes: views,
+        ghosts: ghostRemotes,
+        spectating: spectateTarget !== null,
+        air:
+          airDur > 0 && airT > 0 ? Math.sin((1 - airT / airDur) * Math.PI) : 0,
+        steer: pendingSteer,
+        cat:
+          catFrames && cat.crossing && !cat.gone
+            ? {
+                segIdx: cat.segIdx,
+                x: cat.x,
+                dir: cat.dir,
+                front: cat.pauseT > 0,
+              }
+            : undefined,
+        remoteCats,
+        night: sky.night,
+        sunset: Math.max(0, 1 - Math.abs(dayT - 0.45) / 0.12),
+        dayT,
+        sky: sky.stops,
+      };
+    },
     resize,
     state,
     setRecordTargets: (t) => {

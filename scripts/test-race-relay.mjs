@@ -114,6 +114,31 @@ test("join delivers roster + session, hello broadcasts", async () => {
   assert.equal(b.id === a.id, false);
 });
 
+test("no cross-play: same code, 3D and retro are separate rooms", async () => {
+  const retro = await join("XPLY", "RT");
+  const threeD = await join("XPLY", "TD", "&v=3d");
+  const retro2 = await join("XPLY", "R2");
+  const threeD2 = await join("XPLY", "T2", "&v=3d");
+  // each side only ever sees its own build's peers
+  await retro.wait(
+    (m) => m.a === "peers" && m.d.length === 2 && m.d.some((p) => p.name === "R2"),
+  );
+  await threeD.wait(
+    (m) => m.a === "peers" && m.d.length === 2 && m.d.some((p) => p.name === "T2"),
+  );
+  for (const c of [retro, retro2])
+    for (const m of c.msgs.filter((x) => x.a === "peers"))
+      assert.ok(m.d.every((p) => p.name !== "TD" && p.name !== "T2"));
+  for (const c of [threeD, threeD2])
+    for (const m of c.msgs.filter((x) => x.a === "peers"))
+      assert.ok(m.d.every((p) => p.name !== "RT" && p.name !== "R2"));
+  // relayed traffic stays inside the build too
+  threeD.send("st", { pos: 1 });
+  await threeD2.wait((m) => m.a === "st" && m.from === threeD.id);
+  await sleep(150);
+  assert.ok(!retro.msgs.some((m) => m.a === "st"));
+});
+
 test("BAD_CODE rejected", async () => {
   const c = await open("AB!D");
   live.push(c);

@@ -34,7 +34,15 @@ export interface RaceHello {
       joiner reads it off the roster and drops straight into spectate on
       the same layout; absent in the lobby / on the results screen */
   racing?: number;
+  /** game build: "3d" for the 3D variant, absent for retro (older clients
+      never send it). The variant is part of the room's identity — 3D and
+      retro players never land in the same room (no cross-play) */
+  v?: "3d";
 }
+
+export type RaceVariant = "retro" | "3d";
+export const helloVariant = (h: { v?: string }): RaceVariant =>
+  h.v === "3d" ? "3d" : "retro";
 
 export interface NetCarState {
   pos: number; // world position (units along the track)
@@ -178,7 +186,8 @@ function validHello(v: unknown): v is RaceHello {
     isNum(h.seed, 0, 1e9) &&
     isNum(h.joinedAt, 0, 1e13) &&
     typeof h.ready === "boolean" &&
-    (h.racing === undefined || isNum(h.racing, 0, 1e9))
+    (h.racing === undefined || isNum(h.racing, 0, 1e9)) &&
+    (h.v === undefined || h.v === "3d")
   );
 }
 function validState(v: unknown): v is NetCarState {
@@ -266,7 +275,8 @@ export class TrysteroNet implements RaceNet {
     this.h = handlers;
     this.room = t.joinRoom(
       { appId: NET_APP_ID },
-      `twingo-race-v1:${code.toUpperCase()}`,
+      // the 3D build meets in its own namespace — never cross-play
+      `${helloVariant(hello) === "3d" ? "twingo-race-3d-v1" : "twingo-race-v1"}:${code.toUpperCase()}`,
     );
     // trystero 0.25: makeAction returns {send, onMessage} (no tuple), and
     // its DataPayload constraint wants an index signature — payloads are
@@ -301,7 +311,9 @@ export class TrysteroNet implements RaceNet {
     };
 
     helloAct.onMessage = (data, ctx) => {
-      if (!validHello(data)) return;
+      // other-variant peer (can't share the room id, but never trust it)
+      if (!validHello(data) || helloVariant(data) !== helloVariant(this.me))
+        return;
       const existing = this.peers.get(ctx.peerId);
       // keep the ORIGINAL joinedAt/seed — a peer re-announcing with a
       // fresher clock must not steal the lobby lead or move the track
@@ -423,14 +435,16 @@ export class TrysteroNet implements RaceNet {
      TrysteroNet: the server owns membership (roster messages) and relays
      every other action verbatim, tagged with the sender's server id ── */
 
-function raceServerUrl(code: string): string {
+function raceServerUrl(code: string, variant: RaceVariant): string {
   const env = process.env.NEXT_PUBLIC_RACE_SERVER?.trim();
   // default: the app's own server embeds the relay at /race-relay (root
   // server.js) — same origin, no separate service to deploy
   const base = env
     ? env.replace(/^http(s)?:\/\//, "ws$1://") // tolerate http(s) forms too
     : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/race-relay`;
-  return `${base.replace(/\/+$/, "")}/?room=${code}`;
+  // the relay keys rooms by code + variant: a 3D room and a retro room
+  // with the same code are two different rooms (no cross-play)
+  return `${base.replace(/\/+$/, "")}/?room=${code}${variant === "3d" ? "&v=3d" : ""}`;
 }
 
 export class WsNet implements RaceNet {
@@ -465,7 +479,7 @@ export class WsNet implements RaceNet {
     return new Promise((resolve) => {
       let ws: WebSocket;
       try {
-        ws = new WebSocket(raceServerUrl(code));
+        ws = new WebSocket(raceServerUrl(code, helloVariant(hello)));
       } catch {
         resolve(null);
         return;
@@ -507,7 +521,7 @@ export class WsNet implements RaceNet {
   /** the relay URL; reconnects append the resume credential so the room
       gives us our old seat back instead of a fresh one */
   private url(resume: boolean): string {
-    let u = raceServerUrl(this.code);
+    let u = raceServerUrl(this.code, helloVariant(this.me));
     if (resume && this._selfId && this.sessionToken)
       u += `&resume=${encodeURIComponent(this._selfId)}&token=${encodeURIComponent(this.sessionToken)}`;
     return u;
@@ -556,6 +570,9 @@ export class WsNet implements RaceNet {
         for (const p of msg.d as unknown[]) {
           const e = p as { id?: unknown } & RaceHello;
           if (typeof e?.id !== "string" || !validHello(e)) continue;
+          // belt and braces: an older relay that ignores ?v= would mix
+          // the variants in one room — other-build peers stay invisible
+          if (helloVariant(e) !== helloVariant(this.me)) continue;
           // our own row — `me` is authoritative (we never receive our own
           // hello back over Trystero either; including it would duplicate
           // self in the roster and skew the grid/over-capacity counts)
@@ -769,8 +786,8 @@ export class LoopbackNet implements RaceNet {
     this.me = hello;
     this.h = handlers;
     this.selfId = `loop-${Math.random().toString(36).slice(2, 10)}`;
-    const hub = LoopbackNet.hubs.get(this.code) ?? new Set();
-    LoopbackNet.hubs.set(this.code, hub);
+    const hub = LoopbackNet.hubs.get(this.hubKey) ?? new Set();
+    LoopbackNet.hubs.set(this.hubKey, hub);
     // learn about everyone already here, then announce ourselves
     for (const other of hub) {
       this.peers.set(other.selfId, { ...other.me });
@@ -781,8 +798,12 @@ export class LoopbackNet implements RaceNet {
     this.emitPeers();
   }
 
+  /** hubs are per code AND variant — mirrors the relay's room key */
+  private get hubKey() {
+    return `${helloVariant(this.me)}:${this.code}`;
+  }
   private each(fn: (other: LoopbackNet) => void) {
-    const hub = LoopbackNet.hubs.get(this.code);
+    const hub = LoopbackNet.hubs.get(this.hubKey);
     if (!hub) return;
     for (const other of hub) if (other !== this) fn(other);
   }
@@ -851,7 +872,7 @@ export class LoopbackNet implements RaceNet {
     this.each((o) => o.h.onBotState?.(id, name, s));
   }
   leave() {
-    const hub = LoopbackNet.hubs.get(this.code);
+    const hub = LoopbackNet.hubs.get(this.hubKey);
     hub?.delete(this);
     this.each((o) => {
       o.peers.delete(this.selfId);

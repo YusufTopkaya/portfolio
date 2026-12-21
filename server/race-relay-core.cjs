@@ -6,7 +6,8 @@
  *   - standalone via server/race-server.mjs (local dev / tests / anyone who
  *     wants a separate process on :8787)
  *
- * What it does: room membership keyed by the 4-char code (max 5 peers,
+ * What it does: room membership keyed by the 4-char code + game variant
+ * (?v=3d — the 3D build's rooms are a separate namespace; max 5 peers,
  * matching client MAX_RACERS) and nothing else. Every client message is
  * relayed verbatim to the other peers in the room, tagged with the sender
  * id. No auth, no persistence, no game logic — leader election, seed
@@ -186,8 +187,14 @@ const createRelay = () => {
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_MSG });
   wss.on("connection", (ws, req) => {
     const url = new URL(req.url, "http://x");
-    const code = (url.searchParams.get("room") ?? "").toUpperCase();
-    if (!CODE_RE.test(code)) return send(ws, "error", "BAD_CODE"), closeHard(ws);
+    const rawCode = (url.searchParams.get("room") ?? "").toUpperCase();
+    if (!CODE_RE.test(rawCode))
+      return send(ws, "error", "BAD_CODE"), closeHard(ws);
+    /* game variant: the 3D and retro builds never share a room (no
+       cross-play) — the same 4-char code names two separate rooms.
+       Absent/unknown v = retro, so older clients keep working */
+    const variant = url.searchParams.get("v") === "3d" ? "3d" : "retro";
+    const code = variant === "3d" ? `3d:${rawCode}` : rawCode;
     const ip = clientIp(req);
     if ((ipCounts.get(ip) ?? 0) >= MAX_CONN_PER_IP)
       return policyClose(ws, "SERVER_FULL");

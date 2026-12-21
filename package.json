@@ -41,6 +41,7 @@
     "simple-icons": "^16.6.0",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
+    "three": "^0.188.0",
     "trystero": "^0.25.4",
     "tsentials": "^0.1.10",
     "ws": "^8.21.3"
@@ -52,6 +53,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "^15.5.7",
     "playwright": "^1.63.0",

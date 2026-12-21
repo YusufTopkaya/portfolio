@@ -54,6 +54,7 @@ import {
   type RaceNet,
   type RaceNetHandlers,
   type RacePeer,
+  type RaceVariant,
   START_COUNTDOWN_MS,
   TrysteroNet,
   WsNet,
@@ -66,6 +67,7 @@ import {
   makeRoadside,
   tintGold,
 } from "./racer/sprites";
+import type { Renderer3D, Renderer3DAssets } from "./racer/three/renderer3d";
 import { createTrackGenerator } from "./racer/track";
 import {
   analyzeTrack,
@@ -234,6 +236,17 @@ const savedName = (): string => {
   }
 };
 
+/* game build picked on the title screen: the classic pseudo-3D sprite
+   engine ("retro") or the WebGL view of the same simulation ("3d").
+   three.js is only fetched when a 3D run actually boots */
+const savedVariant = (): RaceVariant => {
+  try {
+    return localStorage.getItem("twingo:variant") === "3d" ? "3d" : "retro";
+  } catch {
+    return "retro";
+  }
+};
+
 /* highscore initials prefill: the dedicated "twingo:initials" key first,
    else derive from the display name — first 3 chars that exist in the
    spinner alphabet, padded with A. "" when nothing is saved (the form
@@ -302,8 +315,34 @@ export function TwingoRacer() {
      the read-only leaderboard panel is open over the title. "race" is
      the VS RACE lobby chip (a DOM button, not painted artwork) */
   const [titleSel, setTitleSel] = useState<
-    "start" | "board" | "race" | "settings"
+    "start" | "board" | "race" | "settings" | "variant"
   >("start");
+  /* RETRO / 3D build switch (title screen). The ref mirrors it for the
+     boot effect and the net layer: a VS room is keyed by code AND build,
+     so the two variants never meet in a race (no cross-play) */
+  const [variant, setVariantState] = useState<RaceVariant>("retro");
+  const variantRef = useRef<RaceVariant>("retro");
+  useEffect(() => {
+    const v = savedVariant();
+    variantRef.current = v;
+    setVariantState(v);
+  }, []);
+  const setVariant = useCallback((v: RaceVariant) => {
+    variantRef.current = v;
+    setVariantState(v);
+    try {
+      localStorage.setItem("twingo:variant", v);
+    } catch {
+      /* private mode: the pick just isn't remembered */
+    }
+  }, []);
+  /* 3D build: the WebGL canvas under the HUD canvas, its renderer (built
+     per run from the lazily imported module) and the sprite assets it
+     reuses (kept across a solo resume, when the engine isn't rebuilt) */
+  const glCanvasRef = useRef<HTMLCanvasElement>(null);
+  const r3dRef = useRef<Renderer3D | null>(null);
+  const r3dAssetsRef = useRef<Renderer3DAssets | null>(null);
+  const [r3dFailed, setR3dFailed] = useState(false);
   const [titleBoard, setTitleBoard] = useState(false);
   /* VS RACE lobby (P2P via Trystero): the net instance lives in a ref so
      the later gameplay-sync stage can stream car states through it
@@ -1084,6 +1123,8 @@ export function TwingoRacer() {
         seed: turkeyDay(),
         joinedAt: Date.now(),
         ready: false,
+        // the room key includes the build — no 3D ↔ retro cross-play
+        ...(variantRef.current === "3d" ? { v: "3d" as const } : {}),
       };
       const rosterName = (id: string) =>
         rosterRef.current.find((p) => p.id === id)?.name ?? "";
@@ -1362,7 +1403,9 @@ export function TwingoRacer() {
     audioRef.current?.menuSelect();
     const lang =
       /^\/([a-z]{2})(?:\/|$)/.exec(window.location.pathname)?.[1] ?? "en";
-    const url = `${window.location.origin}/${lang}/?race=${roomCode}`;
+    const url = `${window.location.origin}/${lang}/?race=${roomCode}${
+      variantRef.current === "3d" ? "&v=3d" : ""
+    }`;
     const done = () => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
@@ -1809,6 +1852,15 @@ export function TwingoRacer() {
 
   /* V key / CAM button: flip between chase cam and cockpit */
   const toggleView = useCallback(() => {
+    // 3D build: the CAM key swaps the WebGL camera (chase ↔ bumper); the
+    // engine stays on its chase layout so the HUD cluster keeps its spot
+    const r3d = r3dRef.current;
+    if (r3d) {
+      const mode = r3d.toggleCamera();
+      setView(mode === "hood" ? "cockpit" : "chase");
+      audioRef.current?.setInterior(mode === "hood");
+      return;
+    }
     if (!cockpitReadyRef.current) return;
     setView((v) => {
       const next: RacerView = v === "chase" ? "cockpit" : "chase";
@@ -1959,10 +2011,13 @@ export function TwingoRacer() {
      room's lobby (joins immediately — the room code is validated against
      the same alphabet the JOIN input enforces) */
   useEffect(() => {
-    const code = new URLSearchParams(window.location.search)
-      .get("race")
-      ?.toUpperCase();
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("race")?.toUpperCase();
     if (!code || !VALID_ROOM.test(code)) return;
+    // a 3D room's link carries &v=3d — join with the matching build
+    const v: RaceVariant = params.get("v") === "3d" ? "3d" : "retro";
+    variantRef.current = v;
+    setVariantState(v);
     openOverlay();
     setScreen("lobby");
     joinNet(code);
@@ -2045,10 +2100,26 @@ export function TwingoRacer() {
         toggleMute();
         return;
       }
+      // ←/→ on the RETRO | 3D switch picks a side directly
+      if (
+        titleSel === "variant" &&
+        (k === "arrowleft" || k === "arrowright" || k === "a" || k === "d")
+      ) {
+        ev.preventDefault();
+        audioRef.current?.menuMove();
+        setVariant(k === "arrowleft" || k === "a" ? "retro" : "3d");
+        return;
+      }
       if (k === "arrowup" || k === "arrowdown" || k === "w" || k === "s") {
         ev.preventDefault();
         audioRef.current?.menuMove();
-        const order = ["start", "board", "race", "settings"] as const;
+        const order = [
+          "start",
+          "board",
+          "variant",
+          "race",
+          "settings",
+        ] as const;
         setTitleSel((s) => {
           const i = order.indexOf(s);
           const step = k === "arrowup" || k === "w" ? order.length - 1 : 1;
@@ -2062,6 +2133,8 @@ export function TwingoRacer() {
         if (titleSel === "start") startRun();
         else if (titleSel === "board") openTitleBoard();
         else if (titleSel === "race") openLobby();
+        else if (titleSel === "variant")
+          setVariant(variantRef.current === "3d" ? "retro" : "3d");
         else {
           setSettingsRow(0);
           setTitleSettingsOpen(true);
@@ -2082,6 +2155,7 @@ export function TwingoRacer() {
     startRun,
     openTitleBoard,
     openLobby,
+    setVariant,
     toggleMute,
     adjustVol,
     toggleTilt,
@@ -2557,7 +2631,11 @@ export function TwingoRacer() {
         // (~60 Hz); also covers the countdown hold so the grid positions
         // stay fresh for late joiners
         streamNet();
-        e.render(ctx);
+        const r3d = r3dRef.current;
+        if (r3d) {
+          r3d.render(e);
+          e.render(ctx, { hudOnly: true });
+        } else e.render(ctx);
         // spectate instruments: the engine restamps its own cluster /
         // hearts / streak HUD with the followed player's streamed values
         // (see the spectate branch in engine.update) — nothing to cover
@@ -2690,6 +2768,7 @@ export function TwingoRacer() {
                 Math.min(Math.max(totalRacers, 1), RACE_GRID.length) - 1
               ][myIdx]
             : undefined;
+        r3dAssetsRef.current = { gasCan, gasCanGolden: tintGold(gasCan), cat };
         engineRef.current = createEngine({
           segments,
           extend,
@@ -2811,6 +2890,25 @@ export function TwingoRacer() {
       } else {
         // orientation flipped mid-run: keep the run, re-fit the renderer
         engineRef.current.resize(buf.w, buf.h);
+      }
+      // 3D build: three.js arrives HERE, on the first 3D run — never with
+      // the page and never for a retro run. No WebGL → retro fallback
+      if (variantRef.current === "3d" && !r3dFailed) {
+        const gl = glCanvasRef.current;
+        const assets = r3dAssetsRef.current;
+        try {
+          if (!gl || !assets) throw new Error("3D canvas missing");
+          const mod = await import("./racer/three/renderer3d");
+          if (cancelled) return;
+          r3dRef.current = mod.createRenderer3D(gl, assets);
+          // every run starts on the chase cam (the engine never leaves it)
+          engineRef.current.state.view = "chase";
+          setView("chase");
+        } catch (err) {
+          console.warn("[racer] 3D unavailable — falling back to retro", err);
+          if (cancelled) return;
+          setR3dFailed(true);
+        }
       }
       raf = requestAnimationFrame(frame);
     })();
@@ -3115,6 +3213,8 @@ export function TwingoRacer() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      r3dRef.current?.dispose();
+      r3dRef.current = null;
       window.clearTimeout(introTimer);
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
@@ -3135,6 +3235,8 @@ export function TwingoRacer() {
     toggleTilt,
     adjustTiltSens,
     fetchBoard,
+    variant,
+    r3dFailed,
   ]);
 
   const bindTouch = (key: "left" | "right" | "gas" | "brake") => ({
@@ -3513,7 +3615,14 @@ export function TwingoRacer() {
             role="dialog"
             aria-label="VS race lobby"
           >
-            <div className="racer-gameover-title">VS RACE</div>
+            <div className="racer-gameover-title">
+              VS RACE{variant === "3d" ? " · 3D" : ""}
+            </div>
+            <div className="racer-pausemenu-hint">
+              {variant === "3d"
+                ? "3D ROOMS — RETRO PLAYERS CAN'T JOIN"
+                : "RETRO ROOMS — 3D PLAYERS CAN'T JOIN"}
+            </div>
 
             {lobbyView === "home" && (
               <>
@@ -3883,44 +3992,79 @@ export function TwingoRacer() {
                 if (titleSel === "board" && !titleBoard) el?.focus();
               }}
             />
+            {/* the extra entries live INSIDE the aspect-locked art box as
+                small painted-style plates (same bevel/outline language as
+                START / LEADERBOARD), anchored in the top-right sky:
+                row 1 = RETRO | 3D build switch, row 2 = VS RACE + SETTINGS */}
+            {!titleBoard && !titleSettingsOpen && (
+              <div className="racer-title-menu font-pixel">
+                <div
+                  className={`racer-title-variant${
+                    titleSel === "variant" ? " racer-title-plate-sel" : ""
+                  }`}
+                  onPointerEnter={() => setTitleSel("variant")}
+                >
+                  <div className="racer-plate-face">
+                    {(["retro", "3d"] as const).map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        aria-pressed={variant === v}
+                        className={`racer-title-variant-opt${
+                          variant === v ? " racer-title-variant-on" : ""
+                        }`}
+                        onClick={() => {
+                          audioRef.current?.menuMove();
+                          setVariant(v);
+                          setTitleSel("variant");
+                        }}
+                        ref={(el) => {
+                          if (titleSel === "variant" && variant === v)
+                            el?.focus();
+                        }}
+                      >
+                        {v === "3d" ? "3D" : "RETRO"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="racer-title-plates">
+                  {/* VS RACE: P2P lobby — rooms are per build (no
+                      cross-play between RETRO and 3D) */}
+                  <button
+                    type="button"
+                    className={`racer-title-plate racer-title-plate-race${
+                      titleSel === "race" ? " racer-title-plate-sel" : ""
+                    }`}
+                    onClick={openLobby}
+                    onPointerEnter={() => setTitleSel("race")}
+                    ref={(el) => {
+                      if (titleSel === "race") el?.focus();
+                    }}
+                  >
+                    <span className="racer-plate-face">VS RACE</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`racer-title-plate racer-title-plate-settings${
+                      titleSel === "settings" ? " racer-title-plate-sel" : ""
+                    }`}
+                    onClick={() => {
+                      audioRef.current?.menuSelect();
+                      setSettingsRow(0);
+                      setTitleSettingsOpen(true);
+                    }}
+                    onPointerEnter={() => setTitleSel("settings")}
+                    ref={(el) => {
+                      if (titleSel === "settings") el?.focus();
+                    }}
+                  >
+                    <span className="racer-plate-face">SETTINGS</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-          {/* sound settings chip — the artwork's painted buttons can't
-              grow a third one, so this lives as a small DOM chip under it */}
-          <button
-            type="button"
-            className={`racer-title-settings font-pixel${
-              titleSel === "settings" ? " racer-title-settings-sel" : ""
-            }`}
-            onClick={() => {
-              audioRef.current?.menuSelect();
-              setSettingsRow(0);
-              setTitleSettingsOpen(true);
-            }}
-            onPointerEnter={() => setTitleSel("settings")}
-            ref={(el) => {
-              if (titleSel === "settings" && !titleBoard && !titleSettingsOpen)
-                el?.focus();
-            }}
-          >
-            SETTINGS
-          </button>
-          {/* VS RACE: P2P multiplayer lobby — a DOM chip like SETTINGS
-              (the artwork's painted buttons can't grow a sibling), parked
-              under it in the top-right sky corner */}
-          <button
-            type="button"
-            className={`racer-title-race font-pixel${
-              titleSel === "race" ? " racer-title-race-sel" : ""
-            }`}
-            onClick={openLobby}
-            onPointerEnter={() => setTitleSel("race")}
-            ref={(el) => {
-              if (titleSel === "race" && !titleBoard && !titleSettingsOpen)
-                el?.focus();
-            }}
-          >
-            VS RACE
-          </button>
           {/* TODAY'S TRACK: 1-5 star difficulty card of the first 3 km of
               today's seeded layout — a slim bottom strip, hidden while a
               title panel is open. Stars are pixel squares: Press Start 2P
@@ -4002,11 +4146,18 @@ export function TwingoRacer() {
       ) : (
         <div className="racer-crt">
           <div className="racer-screen">
+            {/* 3D build: the WebGL world sits UNDER the 2D canvas, which
+                then only paints the HUD on a transparent buffer */}
+            {variant === "3d" && !r3dFailed && (
+              <canvas ref={glCanvasRef} className="racer-canvas-3d" />
+            )}
             <canvas
               ref={canvasRef}
               width={buf.w}
               height={buf.h}
-              className="racer-canvas"
+              className={`racer-canvas${
+                variant === "3d" && !r3dFailed ? " racer-canvas-hud" : ""
+              }`}
               style={
                 // touch: exact pixel fit measured off the visual viewport
                 // (canvasCss) — viewport units clipped the cluster on some

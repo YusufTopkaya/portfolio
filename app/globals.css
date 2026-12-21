@@ -988,31 +988,6 @@ html.crt-boot::after {
   background: #d7ff9e;
 }
 
-/* title-screen SETTINGS chip: the artwork's START/LEADERBOARD buttons are
-   painted into the image and can't grow a sibling, so the third entry
-   lives as a small DOM chip centered under the art box */
-.racer-title-settings {
-  position: absolute;
-  top: 10px;
-  right: 50px; /* left of the ✕ close button — the bottom of the art is
-    painted content (PRESS ENTER TO SELECT / © line), so nothing DOM
-    lives there anymore */
-  font-size: 7px;
-  color: #d7ff9e;
-  background: rgba(0, 0, 0, 0.6);
-  border: 2px solid #6e8f50;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-family: inherit;
-  z-index: 1;
-}
-
-.racer-title-settings:hover,
-.racer-title-settings-sel {
-  border-color: #d7ff9e;
-  box-shadow: 0 0 10px rgba(146, 204, 65, 0.7);
-}
-
 /* TODAY'S TRACK difficulty card: 1-5 pixel-star ratings of the first
    3 km (curves / hills / fuel) + a verdict stamp, parked in the top-left
    sky corner — the art's painted buttons live at the bottom, the logo
@@ -1702,6 +1677,8 @@ html.crt-boot::after {
   width: min(100vw, calc(100dvh * 0.5628));
   aspect-ratio: 941 / 1672;
   box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  /* cqw units below scale the DOM plates with the painted art */
+  container-type: inline-size;
 }
 
 @media (min-aspect-ratio: 1 / 1) {
@@ -1792,27 +1769,175 @@ html.crt-boot::after {
   z-index: 1;
 }
 
-/* VS RACE chip: P2P lobby entry — stacked under the SETTINGS chip in the
-   top-right sky corner (the artwork's painted buttons can't grow a
-   sibling, and the bottom of the art is painted content) */
-.racer-title-race {
+/* title extras (RETRO | 3D switch, VS RACE, SETTINGS): small plates
+   drawn in the artwork's own button language — chamfered corners, a
+   lighter top band over a darker base, a near-black pixel outline and a
+   hard drop shadow — parked INSIDE the aspect-locked art box in the
+   top-right sky, so they scale and stay put with the painting. The face
+   carries the clip-path; the outline + shadow are drop-shadow filters on
+   the parent (a filter on the clipped element itself would be clipped) */
+.racer-title-menu {
   position: absolute;
-  top: 42px;
-  right: 50px;
-  font-size: 7px;
-  color: #0d1f0a;
-  background: #92cc41;
-  border: 2px solid #d7ff9e;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-family: inherit;
+  top: 1.1%;
+  right: 13%;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
   z-index: 1;
 }
 
-.racer-title-race:hover,
-.racer-title-race-sel {
-  background: #d7ff9e;
-  box-shadow: 0 0 10px rgba(146, 204, 65, 0.7);
+.racer-title-plates {
+  display: flex;
+  gap: 1.6cqw;
+}
+
+.racer-title-plate,
+.racer-title-variant {
+  --plate-ink: #1b1208;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.95cqw;
+  line-height: 1;
+  filter: drop-shadow(0.16em 0 0 var(--plate-ink))
+    drop-shadow(-0.16em 0 0 var(--plate-ink))
+    drop-shadow(0 0.16em 0 var(--plate-ink))
+    drop-shadow(0 -0.16em 0 var(--plate-ink))
+    drop-shadow(0 0.32em 0 rgba(0, 0, 0, 0.5));
+  transition:
+    filter 0.12s,
+    transform 0.08s;
+}
+
+.racer-plate-face {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  clip-path: polygon(
+    0.45em 0,
+    calc(100% - 0.45em) 0,
+    100% 0.45em,
+    100% calc(100% - 0.45em),
+    calc(100% - 0.45em) 100%,
+    0.45em 100%,
+    0 calc(100% - 0.45em),
+    0 0.45em
+  );
+}
+
+.racer-title-plate .racer-plate-face {
+  align-items: center;
+  padding: 1em 0.4em 0.95em;
+  color: #fff;
+  text-shadow: 0.14em 0.14em 0 var(--plate-ink);
+  background: linear-gradient(
+    var(--plate-hi) 0 24%,
+    var(--plate) 24% 76%,
+    var(--plate-lo) 76%
+  );
+}
+
+/* VS RACE: the logo's hot pink (RACER) */
+.racer-title-plate-race {
+  --plate: #e2367c;
+  --plate-hi: #ff6fa8;
+  --plate-lo: #a3205a;
+}
+
+/* SETTINGS: the sky's deep violet, a notch under LEADERBOARD's purple */
+.racer-title-plate-settings {
+  --plate: #3b2a6e;
+  --plate-hi: #5a45a0;
+  --plate-lo: #261a4a;
+}
+
+/* RETRO | 3D: a two-way switch plate — the picked side lights up in the
+   START button's amber, the other stays a dim slot */
+.racer-title-variant .racer-plate-face {
+  background: #1d1630;
+}
+
+.racer-title-variant-opt {
+  flex: 1;
+  padding: 0.95em 0.3em 0.9em;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1;
+  color: #8e7fb8;
+  background: transparent;
+  text-shadow: 0.14em 0.14em 0 #0b0812;
+}
+
+.racer-title-variant-opt + .racer-title-variant-opt {
+  box-shadow: inset 0.16em 0 0 #0b0812;
+}
+
+.racer-title-variant-on {
+  color: #1b1208;
+  text-shadow: 0.1em 0.1em 0 rgba(255, 240, 190, 0.55);
+  background: linear-gradient(#ffd75e 0 24%, #f2ae2a 24% 76%, #c9831a 76%);
+}
+
+.racer-title-variant-opt:focus-visible,
+.racer-title-plate:focus-visible {
+  outline: none;
+}
+
+/* armed / hovered: the same lime glow the painted START/LEADERBOARD hit
+   areas use, hugging the chamfered outline */
+.racer-title-plate:hover,
+.racer-title-plate-sel,
+.racer-title-variant:hover {
+  filter: drop-shadow(0.16em 0 0 var(--plate-ink))
+    drop-shadow(-0.16em 0 0 var(--plate-ink))
+    drop-shadow(0 0.16em 0 var(--plate-ink))
+    drop-shadow(0 -0.16em 0 var(--plate-ink))
+    drop-shadow(0 0 0.35em rgba(215, 255, 158, 0.95))
+    drop-shadow(0 0 0.9em rgba(146, 204, 65, 0.8));
+}
+
+.racer-title-plate:active {
+  transform: translateY(0.16em);
+}
+
+/* landscape art: the plates sit in the sky right of the 2026 logo,
+   clear of the cloud's core and the ✕ corner */
+@media (min-aspect-ratio: 1 / 1) {
+  .racer-title-menu {
+    top: 5.4%;
+    right: 4.8%;
+    width: 18.5%;
+    gap: 0.75cqw;
+  }
+
+  .racer-title-plates {
+    gap: 0.75cqw;
+  }
+
+  .racer-title-plate,
+  .racer-title-variant {
+    font-size: 0.74cqw;
+  }
+}
+
+/* 3D build: the WebGL world fills the screen under the HUD canvas */
+.racer-canvas-3d {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.racer-canvas-hud {
+  position: relative;
+  z-index: 1;
 }
 
 /* P2P lobby: replaces the title art inside the same overlay box */
