@@ -1,13 +1,42 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { GlitchImage } from "@/components/retro/GlitchImage";
 import { TypewriterText } from "@/components/retro/TypewriterText";
 import { CVDownloadButton } from "@/components/shared/CVDownloadButton";
 import { NoSSR } from "@/components/shared/NoSSR";
-import { RadioIcon } from "@/components/shared/RadioIcon";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import type { Profile } from "@/lib/i18n/content-loader";
+
+const RadioIcon = dynamic(
+  () => import("@/components/shared/RadioIcon").then((m) => m.RadioIcon),
+  { ssr: false },
+);
+
+/* the animated radio icon pulls in lottie-web (~300 KB), so it waits for
+   the visitor's first interaction instead of competing with the first paint */
+function LazyRadioIcon() {
+  const [wanted, setWanted] = useState(false);
+  useEffect(() => {
+    const events = [
+      "pointermove",
+      "pointerdown",
+      "touchstart",
+      "keydown",
+      "scroll",
+    ];
+    const go = () => setWanted(true);
+    for (const e of events)
+      window.addEventListener(e, go, { once: true, passive: true });
+    return () => {
+      for (const e of events) window.removeEventListener(e, go);
+    };
+  }, []);
+  if (wanted) return <RadioIcon size={24} />;
+  return <span aria-hidden="true" className="inline-block h-6 w-6" />;
+}
 
 interface HeaderProps {
   profile: Profile;
@@ -51,7 +80,7 @@ export function Header({
             </h1>
             {callsign && (
               <div className="inline-flex items-center gap-2 text-lg md:text-xl text-muted-foreground font-mono glass-subtle px-4 py-2">
-                <RadioIcon size={24} />
+                <LazyRadioIcon />
                 {callsign}
               </div>
             )}

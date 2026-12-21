@@ -54,7 +54,7 @@ export function Footer({ profile, lang, translations }: FooterProps) {
               {lang && (
                 <Link
                   href={`/${lang}/privacy`}
-                  className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+                  className="inline-block py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -63,7 +63,7 @@ export function Footer({ profile, lang, translations }: FooterProps) {
                 href="https://www.google.com/preferences/source?q=www.yusuftopkaya.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+                className="inline-block py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 Add as Google Preferred Source
               </a>

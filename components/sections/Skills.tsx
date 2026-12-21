@@ -25,7 +25,7 @@ function SkillBadge({
       badgeClasses += "bg-primary/90 text-primary-foreground shadow-glow-sm";
       break;
     case SkillLevel.PROFICIENT:
-      badgeClasses += "bg-primary/20 text-primary border border-primary/30";
+      badgeClasses += "bg-primary/10 text-primary border border-primary/30";
       break;
     case SkillLevel.FAMILIAR:
       badgeClasses +=

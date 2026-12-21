@@ -1,4 +1,8 @@
 FROM node:20-alpine AS base
+# use sharp's prebuilt @img binaries: with vips-dev present sharp tries to
+# compile against the global libvips, fails, and npm silently drops the
+# optional dependency — /_next/image then serves unoptimized originals
+ENV SHARP_IGNORE_GLOBAL_LIBVIPS=1
 
 FROM base AS deps
 RUN apk add --no-cache libc6-compat vips-dev build-base
@@ -68,7 +72,8 @@ RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
 # Full-mode runtime: the custom server.js embeds the race WS relay
 # (/race-relay) and needs real node_modules, not the standalone bundle.
 COPY --from=prod-deps /app/node_modules ./node_modules
-COPY --from=builder /app/.next ./.next
+# owned by the runtime user: Next writes .next/cache (images, fetch cache)
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/content ./content
 COPY --from=builder /app/server.js ./server.js

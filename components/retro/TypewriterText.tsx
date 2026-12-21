@@ -39,7 +39,8 @@ export function TypewriterText({ text, speed = 90 }: TypewriterTextProps) {
   );
 
   return (
-    <span aria-label={text} className="inline-grid">
+    <span className="inline-grid">
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="invisible col-start-1 row-start-1">
         {text}
         {cursor}

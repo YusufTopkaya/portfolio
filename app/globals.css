@@ -21,7 +21,7 @@
     --popover-foreground: 228 30% 12%;
 
     /* Primary - NES blue (#209cee) */
-    --primary: 203 89% 45%;
+    --primary: 203 89% 34%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary */
@@ -33,7 +33,7 @@
     --muted-foreground: 228 12% 38%;
 
     /* Accent - NES green (#92cc41) */
-    --accent: 96 60% 40%;
+    --accent: 96 60% 32%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive - NES red (#e76e55) */
