@@ -1,11 +1,11 @@
 ---
-title: "34 villagers, one AI request a night"
+title: "34 people, one AI request a night"
 description: "Most AI projects pay a model to do work that plain code does better. This is how I run a living village on about one request a day, as eight rules you can use in your own project."
 date: "2026-12-30"
 slug: "dolakoy-village"
 mediumUrl: ""
-imageUrl: "/images/dolakoy-cover-village.png"
-keywords: ["llm cost optimization", "ai engineering", "semantic cache", "prompt caching", "llm npc", "token budget", "typescript", "game ai"]
+imageUrl: "/images/dolakoy-cover-people.png"
+keywords: ["llm cost optimization", "ai engineering", "semantic cache", "prompt caching", "llm npc", "token budget", "typescript", "game ai", "forward deployed engineer"]
 author: "Yusuf Topkaya"
 modifiedDate: "2026-12-30"
 category: "Engineering"
@@ -18,9 +18,9 @@ faq:
     a: "Reserve the highest possible price of a request before you send it, and settle the real price afterwards. A limit that is checked after the bill arrives is not a limit."
 ---
 
-**In one day, the 34 people of my village make 1,734 decisions and hold 439 conversations. I pay for one AI request.** A second, third and fourth follow only when something big happens.
+**In one day, the 34 people of my village make 1,734 decisions and hold 439 conversations. I pay for one AI request.** It writes 18 of those conversations, and lines written by hand cover the rest. A second, third and fourth request follow only when something big happens.
 
-The village is called Dolaköy. It is a 3D game in the browser, in the spirit of Stardew Valley with more intrigue. People work, lend money, vote, hold grudges and fall in love, whether or not anybody is playing. But this post is about the engineering under it, because the same mistakes cost money in a support bot, an agent or a report generator.
+The village is called Dolaköy. It is a 3D game in the browser, in the spirit of Stardew Valley with more intrigue. People work, lend money, vote, hold grudges and fall in love, whether or not anybody is playing. Eleven adults carry the full social life. Twenty more come down from the upper quarter to work and sit in the café. But this post is about the engineering under it, because the same mistakes cost money in a support bot, an agent or a report generator.
 
 The model is the most expensive and least predictable part of your system. **Give it the smallest job that only it can do.** Everything below is that sentence, applied eight times. Each rule ends with something you can try today.
 
@@ -49,9 +49,9 @@ The hidden prize is not the money. It is that every decision has a reason you ca
 - **Rıza**, yes: Cemal owes him money.
 - **Hatice**, yes: he is her relative.
 - **Osman**, yes: he is generous to everybody.
-- **Hasan**, no: it did not sit right with him.
+- **Hasan**, no: he had no strong reason. Small leanings added up to a no.
 
-Rıza looks kind until you read his reason. Ask a model why it voted that way, and it writes you a plausible story afterwards. Ask code, and you get the cause.
+Rıza looks kind until you read his reason. Ask a model why it voted that way, and it writes you a plausible story afterwards. Ask code, and you get the cause, even when the cause is as small as Hasan's.
 
 The same records settle arguments. When a villager blames you for something you did not do, you can object. The village looks it up. If the record is clean, he apologises. If it is not, denying it makes him angrier. No model is asked who is right.
 
@@ -82,7 +82,7 @@ So use two locks, in this order:
 1. **An exact key for the context.** Who is asking, what they are allowed to see, what state they are in. In a shop that is customer type, plan and order status.
 2. **Similarity inside that key only.** One unknown word sends the sentence to the model. "Hi, lend me money" is no hello.
 
-Then write down when the cache must stay silent. Mine refuses to answer when the villager is angry or in love, when you spoke an hour ago, or when you say "thank you", because the right reply depends on what for.
+Then write down when the cache must stay silent. Mine refuses to answer when the villager is angry or in love, when you spoke in the last three village hours, or when you say "thank you", because the right reply depends on what for.
 
 For short sentences you may not need an embedding model at all. I count three-letter pieces and compare the counts on my own server. That is plenty to see that "hiii" is "hi".
 
@@ -94,11 +94,11 @@ For short sentences you may not need an embedding model at all. I count three-le
 
 **A large window is a limit, not a goal.** Decide how many facts a request may carry, and make them compete for the seats.
 
-A villager keeps forty memories. The night request carries at most three of them, 90 characters each. Each trait takes one short sentence. Choosing three is a ranking problem, and code is good at ranking.
+A villager keeps forty memories. The night request carries at most three of them, and only two short ones on a full night. Each trait takes one short sentence. Choosing them is a ranking problem, and code is good at ranking.
 
 Then fix the order: **what never changes first, what always changes last.** Providers can reuse the start of a request, but only up to the first character that differs. A name in the first line is enough to spoil it. After I moved the villager to the end, any two requests shared almost half of their text.
 
-Read the small print before you celebrate. Haiku only reuses a start of [at least 4,096 tokens](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), and my shared part is shorter, so I left that cache off. Padding a request to qualify for a discount is still paying more.
+Read the small print before you celebrate. Every model has a [minimum length and a lifetime](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for a start it can reuse. By default it is kept for five minutes. My big request goes out once a night, so nobody would ever read that cache, and I left it off. Reuse pays for calls that come in bursts.
 
 > **Try this today:** print two real requests and compare them from the top. Whatever sits above the first difference is all you can reuse. Move the difference down.
 
@@ -148,7 +148,7 @@ Pull the plug on the AI, and my village still works, votes and quarrels.
 **A limit that is checked after the bill arrives is not a limit.** Treat your budget like a bank treats a card:
 
 - **Reserve the worst case.** Hold back the highest possible price first. Replace it with the real price when the answer arrives. Then two requests at the same moment cannot both spend the last cent.
-- **Spend from a jar, by percentage.** A day may use at most 2% of what is left. The daily sum shrinks and never reaches zero. In a test that spent the full allowance every day, a one dollar jar was still open after a year.
+- **Spend from a jar, by percentage.** A day may use at most 2% of what is left. The daily sum shrinks and never reaches zero. In a test that spent the full allowance every day, a one dollar jar was still open after a year. Long before that, a day cannot pay for one reply, and the village runs on written lines.
 - **Rank the work.** Big news stops at 70% of the day's money and night talk at 90%. The rest is kept for people who are waiting for an answer.
 - **Share it.** Past the halfway mark, a player far above the average gets written lines until the others catch up.
 
@@ -178,13 +178,27 @@ Once the model stops deciding, a surprising amount of life costs nothing.
 
 *Six reactions to the same news, taken from the log. The words under the names are mine.*
 
-Fatma is a gossip and has something to tell. Rıza is family. Dursun is in love. İsmet does not like me and quietly enjoys it. One function computes all of that from love, kinship and character, and no model is asked. Their faces read the same numbers. The 34 adults have 34 different sets of traits.
+Fatma is a gossip and has something to tell. Rıza is family. Dursun is in love. İsmet does not like me and quietly enjoys it. One function computes all of that from love, kinship and character, and no model is asked. Their faces read the same numbers. The 31 adult villagers have 31 different sets of traits.
 
 Then the news walks. I pressed no key, and by the next evening it had reached every adult except the woman it was about.
 
 ![The village from above. Two people near a house saw it. Yellow arrows follow the news from person to person. Some are angry, some enjoy it and some are surprised.](/images/dolakoy-map.webp)
 
-The rules come from real villages. The shop sells on credit. Neighbours collect money for someone in trouble. Two people who are not speaking need a third to bring them to the table. The model has read about such places, but it does not have to remember them. The rules do.
+## Keep one place that knows everything
+
+**Keep the whole truth in one place, and give each speaker only their part of it.**
+
+My village has one state that sees everybody, like a god looking down: who owes whom, who loves whom, who has heard which rumour. Every rumour carries a list of the people who know it, and a mark if somebody made it up. That one view does three jobs.
+
+- **It limits speech.** Ask a villager about his secret, and a rule picks the move first: confess, dodge or deny. The model only writes the sentence. If the sentence spills the secret, a written line replaces it. Ask again, and you get the same answer.
+- **It separates belief from fact.** A villager can believe a lie. The record knows it is one. That is an answer key: you can check what a character said against what he could know.
+- **It holds the social rules.** Nobody repeats a rumour while its subject is in earshot. Money mends a friendship only up to a point, and the rest takes talk, work and time. If you do not pay a debt, the lender stops trusting you first, and then the lender's close friends do.
+
+Sociologists described these rules long ago. A gift [asks for an answer](https://en.wikipedia.org/wiki/The_Gift_(essay)), and gossip [helps a group to cooperate](https://sociology.stanford.edu/publications/gossip-and-ostracism-solve-cooperation-problem). I did not ask a model to remember that. I wrote it down as rules.
+
+The danger sits in the same place. One view of everybody is fine for invented people. For real users it is surveillance, so decide what it may hold before you build it.
+
+> **Try this today:** take one prompt and list every fact in it. For each, ask "would this speaker know this?" Delete the rest.
 
 ## Teach your system when to be quiet
 
@@ -208,13 +222,12 @@ These projects had other goals, and I learned from each of them.
 
 - **[Smallville](https://ar5iv.labs.arxiv.org/html/2304.03442)** let a model plan the days of 25 agents. It proved the idea, and two days [cost thousands of dollars](https://www.nextbigfuture.com/?p=181745).
 - **[Mantella](https://art-from-the-machine.github.io/Mantella/pages/real_time_npcs.html)** gives Skyrim's characters a voice. In one player's [test](https://www.nexusmods.com/skyrimspecialedition/mods/196338) a reply took a median prompt of 5,200 tokens. My live replies are in the same class. The saving is in everything you only overhear.
-- **[Robotopia](https://robotopia.gg/)** lets the model write a script that really runs in the game. My version only reads it. That gives less freedom and much less to worry about.
 
 I had one advantage over the Skyrim mods. I could build the world around the model's limits from the first day.
 
 ## Take the pattern
 
-Nothing here needs a village. A support bot has a menu too: refund, replace, hand over to a person. These three pieces are the core, in TypeScript.
+Nothing here needs a village. A support bot has a menu too: refund, replace, hand over to a person. These two pieces are the core, in TypeScript.
 
 **The menu.** The rules offer, the model picks, and anything else is dropped.
 
@@ -250,24 +263,6 @@ async function ask(b: Budget, worst: number, call: () => Promise<{ text: string;
 }
 ```
 
-**The cache.** The context is an exact key. Similarity is only asked inside it.
-
-```typescript
-interface Entry { vector: number[]; answer: string }
-type Context = { who: string; feeling: string; calm: boolean };
-
-const cosine = (a: number[], b: number[]): number => {
-  const dot = (x: number[], y: number[]) => x.reduce((sum, v, i) => sum + v * y[i], 0);
-  return dot(a, b) / (Math.sqrt(dot(a, a) * dot(b, b)) || 1);
-};
-
-function lookup(cache: Map<string, Entry[]>, c: Context, vector: number[]): string | null {
-  if (!c.calm) return null; // something is going on: the model should answer
-  const same = cache.get(`${c.who}|${c.feeling}`) ?? [];
-  return same.find((e) => cosine(e.vector, vector) > 0.9)?.answer ?? null;
-}
-```
-
 Before you add a model call, ask four questions, in this order:
 
 1. **Can code decide this?** Then the model only writes.
@@ -277,17 +272,17 @@ Before you add a model call, ask four questions, in this order:
 
 If you only take one of them, take the first. It makes the other three easier.
 
-## Quests from real trouble
+### The same work inside a company
 
-Once a day the rules look for something that is really wrong: an unpaid debt, two neighbours who do not speak, someone who is short of food and too proud to say so. The model gets that list inside the same nightly request. It picks the most interesting one and writes the person's words. If it invents a name or an amount, the line is thrown away.
+A forward deployed engineer sits with a customer, learns how the work really runs, and builds in the middle of it. A village is a cheap rehearsal for that, because every village has two sets of rules. On paper, the shop sells on credit up to a limit. In real life, the limit depends on how much the shopkeeper likes you, on your name in the village and on your last debt.
 
-The quest then lives in the village like everything else:
+Companies work like that too, and the second set of rules is in no document. So when you build for one:
 
-- If the debtor pays on his own, the quest closes and its owner tells you so.
-- If the person you need stops speaking to you, it gets harder and pays more. You can still send somebody else, with the small programs from above.
-- If its owner falls out with you, the quest is taken back.
+1. **Ask for the last case that went wrong,** and who people called first. That person is part of the system.
+2. **Turn what you hear into conditions and a menu.** Read them back to the people who do the work.
+3. **Keep real cases as recordings.** Replay them before every release, the way I replay an evening.
 
-Nobody wrote that quest line. The rules own the facts, and the model makes you care about them.
+The model is the part you can swap. What you learned about the people is the part that lasts.
 
 ## What I have not proved
 
