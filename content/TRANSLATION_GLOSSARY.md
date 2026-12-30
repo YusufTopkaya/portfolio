@@ -45,7 +45,7 @@ This document contains terms that should NOT be translated and must remain in th
 - Easyapp
 - Aspire
 - CSharpEssentials
-- Taptoweb
+- VeriPark
 
 ## Personal Information (Do Not Translate)
 

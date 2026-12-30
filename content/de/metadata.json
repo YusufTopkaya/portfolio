@@ -22,9 +22,9 @@
     "siteName": "Yusuf Topkaya Portfolio",
     "images": [
       {
-        "url": "/images/og-banner.de.png",
-        "width": 1235,
-        "height": 359,
+        "url": "/images/share-de.jpg",
+        "width": 1200,
+        "height": 630,
         "alt": "Yusuf Topkaya - Softwareentwickler"
       }
     ]
@@ -34,7 +34,7 @@
     "site": "@yusuftopkaja",
     "creator": "@yusuftopkaja",
     "images": {
-      "url": "/images/og-banner.de.png",
+      "url": "/images/share-de.jpg",
       "alt": "Yusuf Topkaya - Softwareentwickler"
     }
   }

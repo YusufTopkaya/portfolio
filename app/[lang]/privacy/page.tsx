@@ -93,6 +93,7 @@ export async function generateMetadata({
       "{name}",
       profile.personalInfo.name,
     ),
+    alternates: { canonical: `/${lang}/privacy` },
     robots: { index: true, follow: true },
   };
 }

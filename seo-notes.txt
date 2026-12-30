@@ -207,8 +207,8 @@ Bu yapılandırılmış veriler, Google'ın kişi bilgilerini ve site bilgilerin
 
 ### Modern Görsel Formatları
 - `next.config.js` ile AVIF ve WebP formatları aktif.
-- Hero profil görseli `/images/profile.webp` olarak preload ediliyor:
-  - `<link rel="preload" href="/images/profile.webp" as="image" type="image/webp" />`
+- Hero profil görseli `/images/profile.jpg` olarak preload ediliyor:
+  - `<link rel="preload" href="/images/profile.jpg" as="image" type="image/webp" />`
 - Bu, Largest Contentful Paint (LCP) metriğini iyileştiriyor.
 
 ### Alt Metin Optimizasyonu

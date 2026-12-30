@@ -22,9 +22,9 @@
     "siteName": "Yusuf Topkaya Portfolyo",
     "images": [
       {
-        "url": "/images/og-banner.tr.png",
-        "width": 1235,
-        "height": 359,
+        "url": "/images/share-tr.jpg",
+        "width": 1200,
+        "height": 630,
         "alt": "Yusuf Topkaya - Yazılım Mühendisi"
       }
     ]
@@ -34,7 +34,7 @@
     "site": "@yusuftopkaja",
     "creator": "@yusuftopkaja",
     "images": {
-      "url": "/images/og-banner.tr.png",
+      "url": "/images/share-tr.jpg",
       "alt": "Yusuf Topkaya - Yazılım Mühendisi"
     }
   }

@@ -26,7 +26,7 @@
 ╚═══════════════════════════════════════════════════════════════════════════════╝
 -->
 
-# Portfolio (senrecep.dev) Constitution
+# Portfolio (yusuftopkaya.com) Constitution
 
 ## Core Principles
 
@@ -158,7 +158,7 @@ Before merge, code MUST:
 
 ## Governance
 
-This constitution is the authoritative source for development practices in the senrecep.dev portfolio project.
+This constitution is the authoritative source for development practices in the yusuftopkaya.com portfolio project.
 
 ### Authority
 

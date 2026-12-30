@@ -22,9 +22,9 @@
     "siteName": "Yusuf Topkaya 作品集",
     "images": [
       {
-        "url": "/images/og-banner.zh.png",
-        "width": 1235,
-        "height": 359,
+        "url": "/images/share-zh.jpg",
+        "width": 1200,
+        "height": 630,
         "alt": "Yusuf Topkaya - 软件工程师"
       }
     ]
@@ -34,7 +34,7 @@
     "site": "@yusuftopkaja",
     "creator": "@yusuftopkaja",
     "images": {
-      "url": "/images/og-banner.zh.png",
+      "url": "/images/share-zh.jpg",
       "alt": "Yusuf Topkaya - 软件工程师"
     }
   }

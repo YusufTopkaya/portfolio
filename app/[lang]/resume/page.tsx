@@ -76,6 +76,7 @@ export async function generateMetadata({
   return {
     title: `${profile.personalInfo.name} - ${t.sections.about.resume}`,
     description: `View or download ${profile.personalInfo.name}'s resume/CV.`,
+    alternates: { canonical: `/${lang}/resume` },
   };
 }
 

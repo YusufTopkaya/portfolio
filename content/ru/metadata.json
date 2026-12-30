@@ -22,9 +22,9 @@
     "siteName": "Портфолио Yusuf Topkaya",
     "images": [
       {
-        "url": "/images/og-banner.ru.png",
-        "width": 1235,
-        "height": 359,
+        "url": "/images/share-ru.jpg",
+        "width": 1200,
+        "height": 630,
         "alt": "Yusuf Topkaya - Инженер-программист"
       }
     ]
@@ -34,7 +34,7 @@
     "site": "@yusuftopkaja",
     "creator": "@yusuftopkaja",
     "images": {
-      "url": "/images/og-banner.ru.png",
+      "url": "/images/share-ru.jpg",
       "alt": "Yusuf Topkaya - Инженер-программист"
     }
   }

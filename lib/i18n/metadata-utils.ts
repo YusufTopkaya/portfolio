@@ -58,7 +58,6 @@ export function buildMetadataWithAbsoluteUrls(
   },
 ): Metadata {
   const baseUrl = new URL(siteUrl);
-  const currentLang = additionalConfig?.locale || defaultLanguage;
 
   // Build hreflang alternates for all languages
   const languages: Record<string, string> = {};
@@ -72,7 +71,7 @@ export function buildMetadataWithAbsoluteUrls(
     ...metadata,
     metadataBase: baseUrl,
     alternates: {
-      canonical: `${siteUrl}/${currentLang}`,
+      canonical: additionalConfig?.url || `${siteUrl}/${defaultLanguage}`,
       languages,
     },
     openGraph: {

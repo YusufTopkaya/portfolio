@@ -717,7 +717,7 @@ function getProfileTemplate(lang: string): object {
       company: "Your Company",
       about:
         "Write a brief description about yourself. Highlight your expertise, experience, and what makes you unique.",
-      imageUrl: "/images/profile.webp",
+      imageUrl: "/images/profile.jpg",
       callsign: "",
       cv: {
         url: "/files/cv.pdf",
@@ -785,7 +785,7 @@ function getMetadataTemplate(lang: string): object {
       siteName: "Your Portfolio",
       images: [
         {
-          url: `/images/og-banner.${lang}.webp`,
+          url: `/images/share-${lang}.jpg`,
           width: 1200,
           height: 630,
           alt: "Your Name - Your Position | Portfolio preview",
@@ -797,7 +797,7 @@ function getMetadataTemplate(lang: string): object {
       site: "@yourusername",
       creator: "@yourusername",
       images: {
-        url: `/images/og-banner.${lang}.webp`,
+        url: `/images/share-${lang}.jpg`,
         alt: "Your Name - Your Position | Portfolio preview",
       },
     },
@@ -998,9 +998,7 @@ Supported languages: ${Object.keys(SUPPORTED_LANGUAGES).join(", ")}
   console.log("🎉 Done! Don't forget to:");
   console.log("   1. Translate content in content/<lang>/profile.json");
   console.log("   2. Update metadata in content/<lang>/metadata.json");
-  console.log(
-    "   3. Create OG banner at /public/images/og-banner.<lang>.webp\n",
-  );
+  console.log("   3. Create OG banner at /public/images/share-<lang>.jpg\n");
 }
 
 main();

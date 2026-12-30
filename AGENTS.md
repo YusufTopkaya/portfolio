@@ -1,7 +1,7 @@
 <!-- OPENCONTEXT:START -->
 # OpenContext Instructions (Project)
 
-This repository relies on the global OpenContext knowledge base. See /Users/recepsen/.opencontext/agents/AGENTS.md for the full reference.
+This repository can use a global OpenContext knowledge base (`~/.opencontext/agents/AGENTS.md`).
 
 Quick workflow:
 - If you do not know the valid folder paths yet, run `oc folder ls --all` first.

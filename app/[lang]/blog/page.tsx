@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import profile from "@/content/en/profile.json";
 import { resolveCanonicalBlogUrl } from "@/lib/blog";
 import { formatDate, languageCodes } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/server-content-loader";
 import { translations } from "@/lib/i18n/translations";
-import profile from "@/content/en/profile.json";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -51,12 +51,20 @@ export async function generateMetadata({
       url: `${siteUrl}/${lang}/blog`,
       siteName: authorName,
       locale: lang,
+      images: [
+        {
+          url: `${siteUrl}/images/share-blog-${lang}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: `${t.sections.blog.title} - ${authorName}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${t.sections.blog.title} - ${authorName}`,
       description: t.sections.blog.description,
-      
+      images: [`${siteUrl}/images/share-blog-${lang}.jpg`],
     },
   };
 }

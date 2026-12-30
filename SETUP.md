@@ -65,7 +65,7 @@ Edit `content/en/profile.json`:
     "position": "Software Engineer",
     "company": "Your Company",
     "about": "A brief description about yourself...",
-    "imageUrl": "/images/profile.webp",
+    "imageUrl": "/images/profile.jpg",
     "cv": {
       "url": "/files/cv.pdf",
       "fileName": "Your Name - CV.pdf"
@@ -116,7 +116,7 @@ Edit `content/en/metadata.json`:
     "siteName": "Your Portfolio",
     "images": [
       {
-        "url": "/images/og-banner.en.webp",
+        "url": "/images/share-en.jpg",
         "width": 1200,
         "height": 630,
         "alt": "Your Name - Portfolio"
@@ -128,7 +128,7 @@ Edit `content/en/metadata.json`:
     "site": "@yourusername",
     "creator": "@yourusername",
     "images": {
-      "url": "/images/og-banner.en.webp",
+      "url": "/images/share-en.jpg",
       "alt": "Your Name - Portfolio"
     }
   }
@@ -139,7 +139,7 @@ Edit `content/en/metadata.json`:
 
 ### Profile Image
 
-Replace `public/images/profile.webp` with your photo:
+Replace `public/images/profile.jpg` with your photo:
 
 - Recommended size: 400x400px or larger (square)
 - Format: WebP (for best performance)
@@ -158,7 +158,7 @@ Create social media preview images:
 3. Select language and customize
 4. Take screenshot (Ctrl+Shift+S or browser screenshot)
 5. Convert to WebP using [squoosh.app](https://squoosh.app)
-6. Save as `public/images/og-banner.{lang}.webp`
+6. Save as `public/images/share-{lang}.jpg`
 
 ## Step 6: Add Languages (Optional)
 
