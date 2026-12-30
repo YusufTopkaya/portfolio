@@ -179,7 +179,7 @@ The same news does not mean the same to everybody:
 
 ![Ken tells Zoe that he likes her, in front of the pub. At the table Duncan, who loves her, gets angry and walks over. Ernest, who loves gossip, smiles.](/videos/meddlebury-two-people.mp4)
 
-*I seated the two men, raised Duncan's love for Zoe and started Ken's confession. The rules chose the two reactions. No model was asked.*
+*I seated the two men, raised Duncan's love for Zoe, started Ken's confession and picked the take. The rules chose the two reactions. No model was asked.*
 
 Too much can happen as well. A small director makes big events wait for each other, and each kind has a first possible day. With it, the four villages had no fistfight in 28 days. Without it they had three, two of them on the first day. That is a small sample. What the player starts is never held back.
 
