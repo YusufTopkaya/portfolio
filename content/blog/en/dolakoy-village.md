@@ -166,15 +166,15 @@ Build Zoe's prompt. Change one thing that she cannot know, and build it again. I
 
 I ran it on my own village: three villages, seven days each, every adult, once each evening. The test changed rumours, debts, hidden love, secret meetings, money and memories, one at a time, and each time it asked about the person concerned. A check counts here when the villager could not know the fact, and it is a leak when the prompt changed.
 
-| Changed fact | Checks | Leaks |
+| Changed fact | Leaks | Checks |
 | --- | --- | --- |
-| hidden love | 3,193 | 37 |
-| debts | 1,709 | 9 |
-| money | 25,714 | 1 |
-| memories | 24,863 | 0 |
-| rumours | 6,303 | 0 |
-| secret meetings | 107 | 0 |
-| **all** | **61,889** | **47** |
+| hidden love | 37 | 3,193 |
+| debts | 9 | 1,709 |
+| money | 1 | 25,714 |
+| memories | 0 | 24,863 |
+| rumours | 0 | 6,303 |
+| secret meetings | 0 | 107 |
+| **all** | **47** | **61,889** |
 
 The part of the prompt that says who she is and what she knows did not change once. All 47 leaks were in another place, the list of things she may do.
 
