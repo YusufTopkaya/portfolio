@@ -100,7 +100,7 @@ What I can offer is the combination, working in a game that people can play toge
 
 ## 1. Write a person, not a prompt
 
-![Six steps. Your story, character sheet, behaviour tree, menu, the model, your game. Only the model step needs a model.](/images/meddlebury-line.webp)
+![Six steps. Your story, character sheet, behaviour tree, menu, the model, then the rules and your game. Only the model step needs a model.](/images/meddlebury-line.webp)
 
 Start with one page per character. What does she want, what does she fear, what does she hide, and how does she feel about whom? Here is Tilda from the kit's tavern example, a small fantasy story. The file is shortened:
 
@@ -157,7 +157,8 @@ The best part is the answer to "why did she do that?" Every step leaves its reas
 
 ```text
 day 1 06:11  Corwin Ashe  walks the wall
-                            because branch "the wall"; between 6 18: yes
+                            because branch "the wall"; between 6 18: yes;
+                            not focus rest_knee: yes
 ```
 
 Ask a model why it acted, and it writes you a good story afterwards. Ask a tree, and you get the cause.
@@ -192,9 +193,9 @@ How do you know that nothing slips through? Searching the prompt for secret word
 
 Build Zoe's prompt. Change one thing that she cannot know, and build it again. If both texts are the same, no model on earth can give the secret away, however clever the player is. You need no model for this test and no list of forbidden words.
 
-I ran it on my own village: three villages, seven days each, every adult, once each evening. The test changed rumours, debts, hidden love, secret meetings, purses and memories, one at a time, and each time it asked about the person concerned.
+I ran it on my own village: three villages, seven days each, every adult, once each evening. The test changed rumours, debts, hidden love, secret meetings, purses and memories, one at a time, and each time it asked about the person concerned. A check counts here when the villager could not know the fact, and it is a leak when the prompt changed.
 
-| What I changed | Checks where she could not know it | Prompt changed |
+| Changed fact | Checks | Leaks |
 | --- | --- | --- |
 | hidden love | 3,193 | 37 |
 | debts | 1,709 | 9 |
