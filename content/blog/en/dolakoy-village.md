@@ -174,11 +174,13 @@ Then test the tests. An hourly check reads my whole world and repairs what canno
 
 Once the model stops deciding, a surprising amount of life costs nothing.
 
-![Six villagers in a row on the square. Fatma says sit down, listen. Rıza says that is my family. Dursun sees red. İsmet smiles into his tea. Hatice says shame on them. Osman says no, really?](/images/dolakoy-people.webp)
+![Six villagers in a row on the square. Fatma says sit down, listen. Rıza says that is my family. Dursun sees red. İsmet smiles into his tea. Hatice says shame on them. Osman says no, really? Under each one stand two traits: Rıza is very shrewd, İsmet is a bit anxious, Hatice is very forgiving.](/images/dolakoy-characters.webp)
 
-*Six reactions to the same news, taken from the log. The words under the names are mine.*
+*Six reactions to the same news, taken from the log. The words under the names are mine. The last two lines are traits from the code.*
 
 Fatma is a gossip and has something to tell. Rıza is family. Dursun is in love. İsmet does not like me and quietly enjoys it. One function computes all of that from love, kinship and character, and no model is asked. Their faces read the same numbers. The 31 adult villagers have 31 different sets of traits.
+
+A trait also has a degree. Two people can both be jealous, one a little and one a lot, and the same number bends every decision that asks about it. **And most people should be ordinary.** I have one cold manipulator, two who cannot let go and one who keeps a list of favours. They are interesting because Emine next door just wants to know if you have eaten. If you give every character a disorder, nobody stands out.
 
 Then the news walks. I pressed no key, and by the next evening it had reached every adult except the woman it was about.
 
@@ -189,6 +191,10 @@ Then the news walks. I pressed no key, and by the next evening it had reached ev
 **Keep the whole truth in one place, and give each speaker only their part of it.**
 
 My village has one state that sees everybody, like a god looking down: who owes whom, who loves whom, who has heard which rumour. Every rumour carries a list of the people who know it, and a mark if somebody made it up. That one view does three jobs.
+
+![One village record on top: Kemal borrowed the donkey and asked first. Fatma heard what happened, Osman heard the lie and believes it, Hasan heard nothing. Each prompt gets only that person's part.](/images/dolakoy-record.webp)
+
+*An example with a made-up donkey. A villager's prompt is built from his own memories, so what he never heard is not in it.*
 
 - **It limits speech.** Ask a villager about his secret, and a rule picks the move first: confess, dodge or deny. The model only writes the sentence. If the sentence spills the secret, a written line replaces it. Ask again, and you get the same answer.
 - **It separates belief from fact.** A villager can believe a lie. The record knows it is one. That is an answer key: you can check what a character said against what he could know.
