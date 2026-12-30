@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "NPC, którzy decydują drzewem, a mówią dzięki AI",
-      "description": "Dodaj AI do postaci NPC w grze, którą już masz: drzewo zachowań decyduje, reguły sprawdzają, a model szuka tylko słów. Z zestawem, który przeczyta Twoja AI do kodowania. (Artykuł po angielsku)",
+      "title": "NPC, którzy robią to, o co prosisz, w grze, którą już masz",
+      "description": "Powiedz postaci zwykłymi słowami, czego chcesz: zrobi to albo odmówi. AI pisze, reguły decydują. Krok po kroku, z zestawem, który przeczyta Twoja AI do kodowania. (Artykuł po angielsku)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "用行为树做决定、用AI说话的NPC",
-      "description": "为你已有游戏中的NPC加入AI：行为树做决定，规则负责检查，模型只负责措辞。附带一个你的编程AI可以直接阅读的工具包。（英文文章）",
+      "title": "真正照你说的去做的NPC，用在你已有的游戏里",
+      "description": "用平常的话告诉NPC你想要什么，它会去做，或者拒绝。AI负责写，规则负责决定。逐步讲解，并附带你的编程AI可以阅读的工具包。（英文文章）",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

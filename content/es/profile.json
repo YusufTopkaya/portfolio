@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "PNJ que deciden con un árbol y hablan con IA",
-      "description": "Añade IA a los PNJ de un juego que ya tienes: un árbol de comportamiento decide, las reglas comprueban y el modelo solo busca las palabras. Con un kit que tu IA de programación puede leer. (Artículo en inglés)",
+      "title": "PNJ que hacen lo que les pides, en un juego que ya tienes",
+      "description": "Dile a un PNJ lo que quieres con palabras sencillas: lo hace o se niega. La IA escribe, las reglas deciden. Paso a paso, con un kit que tu IA de programación puede leer. (Artículo en inglés)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "Des PNJ qui décident avec un arbre et parlent avec l’IA",
-      "description": "Ajoutez l’IA aux PNJ d’un jeu existant : un arbre de comportement décide, les règles vérifient et le modèle ne trouve que les mots. Avec un kit que votre IA de code peut lire. (Article en anglais)",
+      "title": "Des PNJ qui font ce que vous demandez, dans un jeu que vous avez déjà",
+      "description": "Dites à un PNJ ce que vous voulez avec des mots simples : il le fait ou refuse. L’IA écrit, les règles décident. Pas à pas, avec un kit que votre IA de code peut lire. (Article en anglais)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

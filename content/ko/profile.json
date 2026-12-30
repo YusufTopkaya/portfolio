@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "결정은 트리가, 말은 AI가 하는 NPC",
-      "description": "이미 만든 게임의 NPC에 AI를 더하는 방법입니다. 행동 트리가 결정하고 규칙이 확인하며 모델은 말만 찾습니다. 코딩 AI가 읽을 수 있는 키트가 함께 있습니다. (영문 글)",
+      "title": "부탁한 일을 정말로 하는 NPC, 이미 만든 게임에",
+      "description": "NPC에게 평소 말로 부탁하면 실제로 하거나 거절합니다. AI는 쓰고, 규칙이 결정합니다. 코딩 AI가 읽을 수 있는 키트로 차근차근 설명합니다. (영문 글)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

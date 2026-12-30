@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "NPCs que decidem com uma árvore e falam com IA",
-      "description": "Junte IA aos NPCs de um jogo que já tem: uma árvore de comportamento decide, as regras verificam e o modelo só encontra as palavras. Com um kit que a sua IA de programação consegue ler. (Artigo em inglês)",
+      "title": "NPCs que fazem o que você pede, num jogo que já tem",
+      "description": "Diga a um NPC o que quer com palavras simples: ele faz ou recusa. A IA escreve, as regras decidem. Passo a passo, com um kit que a sua IA de programação consegue ler. (Artigo em inglês)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "NPCs that decide with a tree and talk with AI",
-      "description": "Add AI to the NPCs of a game you already have: a behaviour tree decides, the rules check, and the model only finds the words. With a kit your coding AI can read.",
+      "title": "NPCs that do what you ask, in a game you already have",
+      "description": "Tell an NPC what you want in plain words, and it does it or says no. The AI writes, the rules decide. A walkthrough with a kit your coding AI can read.",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",

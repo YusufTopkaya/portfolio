@@ -184,8 +184,8 @@
   ],
   "blogPosts": [
     {
-      "title": "NPCs, die mit einem Baum entscheiden und mit KI sprechen",
-      "description": "KI für die NPCs eines Spiels, das es schon gibt: Ein Verhaltensbaum entscheidet, die Regeln prüfen, das Modell findet nur die Worte. Mit einem Startpaket, das deine Coding-KI lesen kann. (Artikel auf Englisch)",
+      "title": "NPCs, die tun, worum du sie bittest, in einem Spiel, das es schon gibt",
+      "description": "Sag einem NPC in einfachen Worten, was du willst: Er tut es oder lehnt ab. Die KI schreibt, die Regeln entscheiden. Schritt für Schritt, mit einem Startpaket, das deine Coding-KI lesen kann. (Artikel auf Englisch)",
       "blogUrl": "",
       "date": "2026-12-30",
       "imageUrl": "/images/meddlebury-cover.jpg",
