@@ -5,8 +5,8 @@ const withPWA = require("@ducanh2912/next-pwa").default({
   skipWaiting: true,
   // Exclude source maps and other unnecessary files
   buildExcludes: [/middleware-manifest\.json$/],
-  // game-only images load with the game, not at SW install
-  publicExcludes: ["!noprecache/**/*", "!images/twingo-*"],
+  // game-only images load with the game, not at SW install; videos on play
+  publicExcludes: ["!noprecache/**/*", "!images/twingo-*", "!videos/**/*"],
   // NOTE: this next-pwa version only reads runtimeCaching from inside
   // workboxOptions — a top-level runtimeCaching is silently ignored and
   // the plugin's default rules are used instead.
