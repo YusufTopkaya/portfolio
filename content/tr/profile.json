@@ -178,11 +178,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 köylü, gecede tek yapay zekâ isteği",
-      "description": "Çoğu proje, düz kodun daha iyi yaptığı işi yapay zekâya para ödeyerek yaptırıyor. Yaşayan bir köyde sekiz yaygın hata, benim çözümüm ve ölçtüklerim. (Yazı İngilizce)",
+      "title": "34 kişi, gecede tek yapay zekâ isteği",
+      "description": "Çoğu proje, düz kodun daha iyi yaptığı işi yapay zekâya para ödeyerek yaptırıyor. Yaşayan bir köyden sekiz kural: her birini bugün kendi projende deneyebilirsin. (Yazı İngilizce)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-ai.png",
+      "imageUrl": "/images/dolakoy-cover-title.jpg",
       "slug": "dolakoy-village"
     }
   ],
