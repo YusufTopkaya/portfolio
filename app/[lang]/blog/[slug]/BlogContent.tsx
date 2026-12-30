@@ -366,6 +366,33 @@ function BlogImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+interface BlogVideoProps {
+  src: string;
+  alt: string;
+}
+
+// ![what it shows](/videos/name.mp4) with its poster next to it as name.webp.
+// Nothing loads or moves before the reader presses play.
+function BlogVideo({ src, alt }: BlogVideoProps) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <span className="block my-6">
+      <video
+        src={src}
+        poster={src.replace(/\.(mp4|webm)$/, ".webp")}
+        aria-label={alt}
+        controls
+        muted
+        playsInline
+        preload="none"
+        className="aspect-video w-full rounded-none border border-zinc-200 dark:border-zinc-700"
+        onError={() => setFailed(true)}
+      />
+    </span>
+  );
+}
+
 interface BlogContentProps {
   content: string;
   lang: string;
@@ -379,6 +406,7 @@ export function BlogContent({ content, lang }: BlogContentProps) {
       <article className="prose prose-neutral dark:prose-invert max-w-none min-w-0 overflow-x-hidden">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
+          skipHtml
           components={{
             h1: ({ children }) => (
               <HeadingWithAnchor level={1}>{children}</HeadingWithAnchor>
@@ -458,7 +486,11 @@ export function BlogContent({ content, lang }: BlogContentProps) {
             },
             img: ({ src, alt }) => {
               if (!src || typeof src !== "string") return null;
-              return <BlogImage src={src} alt={alt ?? ""} />;
+              return /\.(mp4|webm)$/.test(src) ? (
+                <BlogVideo src={src} alt={alt ?? ""} />
+              ) : (
+                <BlogImage src={src} alt={alt ?? ""} />
+              );
             },
             blockquote: ({ children }) => (
               <blockquote className="border-l-4 border-primary/50 pl-4 my-6 italic text-muted-foreground">
