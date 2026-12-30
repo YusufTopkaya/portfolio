@@ -1,19 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import {
-  defaultLanguage,
-  isValidLanguage,
-  languageCodes,
-} from "@/lib/i18n/config";
+import { defaultLanguage, languageCodes } from "@/lib/i18n/config";
 import logger from "@/lib/logger";
-
-async function getLocale(request: NextRequest) {
-  const acceptLanguage = request.headers.get("accept-language");
-  const browserLang = acceptLanguage?.split(",")?.[0].split("-")?.[0];
-  return browserLang && isValidLanguage(browserLang)
-    ? browserLang
-    : defaultLanguage;
-}
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -80,8 +68,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    const locale = await getLocale(request);
-    return NextResponse.redirect(new URL(`/${locale}`, request.url));
+    return NextResponse.redirect(new URL(`/${defaultLanguage}`, request.url));
   }
 
   const langPattern = languageCodes.join("|");
@@ -95,8 +82,9 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  const locale = await getLocale(request);
-  request.nextUrl.pathname = `/${locale}${pathname}`;
+  // A URL without a language is English for everyone, so a shared link and
+  // its preview are the same for every visitor and crawler
+  request.nextUrl.pathname = `/${defaultLanguage}${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

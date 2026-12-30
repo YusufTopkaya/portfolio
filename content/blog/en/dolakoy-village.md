@@ -4,7 +4,7 @@ description: "Most AI projects pay a model to do work that plain code does bette
 date: "2026-12-30"
 slug: "dolakoy-village"
 mediumUrl: ""
-imageUrl: "/images/dolakoy-cover-title.jpg"
+imageUrl: "/images/dolakoy-cover-rules.jpg"
 keywords: ["llm cost optimization", "ai engineering", "semantic cache", "prompt caching", "llm npc", "token budget", "typescript", "game ai", "forward deployed engineer"]
 author: "Yusuf Topkaya"
 modifiedDate: "2026-12-30"
