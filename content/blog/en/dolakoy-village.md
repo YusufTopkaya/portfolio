@@ -34,11 +34,11 @@ This post is about getting there in a game that you already have. I made a small
 
 You do not have to read the code first. Open your project in Claude Code, or in the coding agent you use, and say:
 
-> Take the NPC AI system from this repository into my game: KIT_REPO_URL
+> Read https://www.yusuftopkaya.com/en/blog/dolakoy-village and build this for the NPCs in my game. Look at my game first, then ask me what you need to know.
 
-<!-- PLACEHOLDER KIT_REPO_URL: the owner decides where the kit is published, and under which licence. The address stands in the one sentence above and nowhere else. -->
+**The kit itself is not public yet.** With this post, your agent builds the same method in your own code.
 
-Your agent looks at your game first. Then it asks what the code cannot tell: which people matter, what you want from the kit, what it may cost a day, and what must never happen. This is from a recorded talk about a small space station game, shortened:
+A good agent asks what your code cannot tell: which people matter, what they should be able to do, what it may cost a day, and what must never happen. This is from a recorded talk in which an agent brought the kit into a small space station game, shortened:
 
 > **Agent:** At 14:00 an alarm says that coolant is leaking, and nobody reacts. Did I miss anything?
 >
@@ -211,13 +211,11 @@ Pick a name and a password, no e-mail needed. You choose the language when you s
 - "Find Harold. If he is not home, try the pub." Then follow the one you sent.
 - Do something in front of one person. Then sit in the pub and listen.
 
-<!-- LATER, after the open world is merged: a short section "One frame for all of it" on how this much NPC AI and an open world share one frame budget on phone and desktop. Measured numbers needed, none exist yet: devices used; mean frame time and worst 1% frame time on each; draw calls; triangles; server step time (mean and worst); number of NPCs in the run; AI requests per day in the same run. -->
-
 ## What it cannot do
 
 - **The kit has not shipped in any game.** It ran in two small test games that were made for it. Nobody has tried it in Skyrim, Unity or Godot.
 - **No real model took part in any test here.** How well a cheap one writes plans, and how often it mixes people up at night, is not measured.
-- A separate review of the kit's first version found fifteen mistakes. They are listed with it, with what was changed and what is still open.
+- A separate review of the kit's first version found fifteen mistakes. Fourteen are repaired. The open one is the licence, which I have not chosen yet.
 - A real filter for bad language, an age rating, protection against abuse and accounts are yours to add.
 - It cannot tell whether your game is fun. You still have to watch people play.
 
@@ -274,7 +272,5 @@ Meddlebury has no such file. There it is one long function that asks 48 smaller 
 **About the secrets test.** It ran each evening at 18:00 for every adult and changed rumours, debts, hidden love, secret meetings, money and memories, one at a time. The question was always what the person knows about somebody. The 47 leaks were 37 of love, 9 of debts and 1 of money. To see that the test sees anything, I also counted people who did know: there the prompt changed in 3,721 of 4,833 checks. Nearly all the others are rumours, because I counted the person a rumour is about as knowing it, and because old news drops out of the few memories a prompt carries. The kit's test changed the prompt in all 684 such checks. After the repairs a prompt has 11,063 characters on average. The 83 facts that a person does not know would add about as much again.
 
 **Time.** On a shared 2.1 GHz server, one step of the kit with 35 people took 0.17 ms of processor time on average. **No phone was measured.**
-
-<!-- PLACEHOLDER LICENCE: not chosen yet. When it is, say it here in one sentence. Until then the kit asks people not to copy it into a product. -->
 
 If you try it, write to me on [LinkedIn](https://www.linkedin.com/in/yusuftopkaya) and tell me what your first NPC did. I build this with Claude Code, which is a co-author on the commits.
