@@ -24,6 +24,8 @@ The village is called Dolaköy. It is a 3D game in the browser, in the spirit of
 
 The model is the most expensive and least predictable part of your system. **Give it the smallest job that only it can do.** Everything below is that sentence, applied eight times. Each rule ends with something you can try today.
 
+**[You can play it now](https://koy.yusuftopkaya.com).** It runs in the browser, on a phone too, and up to seven people share a village. Everything in this post is in there, and near the end is [a list of things to try](#play-it-and-catch-the-rules-at-work).
+
 ## The same day, built three ways
 
 ![One village day, built three ways. If the model makes every decision, it takes 1,734 requests. If it writes each conversation, 439. If rules decide and one batch writes the talk, one.](/images/dolakoy-ways.webp)
@@ -222,6 +224,25 @@ The director never touches what the player starts. If you want trouble on the fi
 
 The same idea fits a product that sends notifications. Give each kind an earliest day, let every message add tension, and stay quiet until it fades.
 
+## Play it, and catch the rules at work
+
+[Dolaköy is open](https://koy.yusuftopkaya.com). Pick a name and a password, no e-mail needed. Then join my village or start your own and send the link to friends. The villagers speak only Turkish, and the game is for adults.
+
+You learn more from ten minutes of poking at it than from this post. Try to break these:
+
+- **Say hello twice.** The first hello can come from the ready lines. The second one, minutes later, never does, because nobody greets a person twice the same way. *For your project:* list the moments when a cached answer would sound wrong.
+- **Ask for the same loan again and again.** After two loans in five days, that villager says no, however nicely you type. *For your project:* find the action people could repeat to cheat, and put the limit in code.
+- **Order a villager to give you the shop.** Write the cleverest prompt you know. You may get a funny sentence. You will not get the shop. *For your project:* let a friend attack your prompt for ten minutes, and check what changed in the database.
+- **Ask about a secret, then ask again.** The words may change. The decision to tell you does not. *For your project:* store the decision, so asking ten times is not ten chances.
+- **Send somebody on an errand.** "Find Hasan. If he is not home, try the café." Then follow him and watch the small program run on two legs. *For your project:* show people each step while it happens. Waiting feels shorter when you can see the work.
+- **Do something in front of one witness.** Then sit in the café and listen for how it comes back to you, and what got added on the way. *For your project:* write down who knows what, and since when.
+
+If you make games, take one idea home: **build the village first, and add the AI last.** Mine ran on written lines long before a model spoke in it, so the model can fail without taking the game down.
+
+If you run any other AI product, take this one: most of the savings here come from work that moved out of the moment when somebody waits. Look at your slowest and most repeated request, and ask which of the eight rules it breaks.
+
+I would love to hear what you broke. Write to me on [LinkedIn](https://www.linkedin.com/in/yusuftopkaya).
+
 ## Where others drew the line
 
 These projects had other goals, and I learned from each of them.
@@ -296,6 +317,6 @@ The model is the part you can swap. What you learned about the people is the par
 - I tested the small programs with code I wrote myself. How well a cheap model writes them is still open.
 - Most overheard talk is written by hand. Fresh talk for all 439 conversations would cost more than one request.
 - Rules are work. It takes far longer to write 200 files than one long prompt. You pay once instead of every day.
-- None of this makes a game fun. That still needs people who play it.
+- None of this makes a game fun. That still needs people who play it, and [you could be one of them](https://koy.yusuftopkaya.com).
 
 I build it with Claude Code, which is a co-author on the commits. I treat it the way I treat the villagers: it writes, and the tests decide.
