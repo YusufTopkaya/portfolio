@@ -359,7 +359,7 @@ function BlogImage({ src, alt }: { src: string; alt: string }) {
         src={src}
         alt={alt}
         loading="lazy"
-        className="w-full rounded-none border border-zinc-200 dark:border-zinc-700"
+        className="w-full rounded-none border sm:mx-auto sm:max-h-[80vh] sm:w-auto sm:max-w-full border-zinc-200 dark:border-zinc-700"
         onError={() => setFailed(true)}
       />
     </span>

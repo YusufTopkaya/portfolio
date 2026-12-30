@@ -22,7 +22,7 @@ faq:
 
 **The NPCs in your game walk their rounds and repeat three lines. Ask one of them for a favour, and nothing happens.** You want to say this and then watch him go:
 
-> "Oscar, take Harold two loaves. Then come and tell me."
+> Oscar, take Harold two loaves. Then come and tell me.
 
 ![A player asks Oscar in one sentence to take two loaves to Harold. Oscar walks to the pub, two loaves move from his bag to Harold's, and he comes back and says: He has it.](/videos/meddlebury-deed.mp4)
 
@@ -34,7 +34,7 @@ This post is about getting there in a game that you already have. I made a small
 
 You do not have to read the code first. Open your project in Claude Code, or in the coding agent you use, and say:
 
-> "Take the NPC AI system from this repository into my game: KIT_REPO_URL"
+> Take the NPC AI system from this repository into my game: KIT_REPO_URL
 
 <!-- PLACEHOLDER KIT_REPO_URL: the owner decides where the kit is published, and under which licence. The address stands in the one sentence above and nowhere else. -->
 
@@ -126,13 +126,7 @@ Meddlebury did that from the start, and it was not enough. I found out by changi
 
 *The idea comes from computer security, where it is called [noninterference](https://en.wikipedia.org/wiki/Non-interference_(security)). It needs no model and no list of forbidden words. The same text gives nothing away, but a model can still guess, and a secret can also arrive with the history of a conversation.*
 
-In three villages, over seven days, the test found 47 leaks in 61,889 checks.
-
-| | Leaks |
-| --- | --- |
-| first run | 47 |
-| after the first repair | 3 |
-| after the second repair | 0 |
+I ran three villages for seven days. **In 61,889 checks the test found 47 leaks.** After the first repair the same test found 3, and after the second it found none.
 
 - **What went wrong.** The part about what Zoe knows was clean. The leak was in the menu, the list of things the player may ask for. It offered "tell her that Ken likes her", so her prompt already told her. A rival's menu said "stay away from her". And the menu of Harold, the mayor, offered a village meeting about a neighbour deep in debt.
 - **Why nobody saw it.** On the screen nothing looked wrong, because the player is meant to see those buttons.
