@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34位村民，每晚一次AI请求",
-      "description": "大多数AI项目花钱让模型去做普通代码更擅长的事。八个常见错误、我的做法，以及在一座活着的村庄里测得的结果。（英文文章）",
+      "title": "用行为树做决定、用AI说话的NPC",
+      "description": "为你已有游戏中的NPC加入AI：行为树做决定，规则负责检查，模型只负责措辞。附带一个你的编程AI可以直接阅读的工具包。（英文文章）",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

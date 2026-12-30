@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "주민 34명, AI 요청은 하룻밤에 한 번",
-      "description": "많은 AI 프로젝트가 일반 코드가 더 잘하는 일에 모델 비용을 냅니다. 흔한 실수 여덟 가지와 저의 해결책, 살아 있는 마을에서 측정한 결과입니다. (영문 글)",
+      "title": "결정은 트리가, 말은 AI가 하는 NPC",
+      "description": "이미 만든 게임의 NPC에 AI를 더하는 방법입니다. 행동 트리가 결정하고 규칙이 확인하며 모델은 말만 찾습니다. 코딩 AI가 읽을 수 있는 키트가 함께 있습니다. (영문 글)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

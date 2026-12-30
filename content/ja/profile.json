@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "村人34人、AIへのリクエストは一晩に1回",
-      "description": "多くのAIプロジェクトは、普通のコードの方が得意な仕事にお金を払ってモデルを使っています。よくある8つの間違いと私の解決策、そして生きた村での測定結果。(記事は英語)",
+      "title": "決めるのはツリー、話すのはAI：ゲームのNPCの作り方",
+      "description": "すでにあるゲームのNPCにAIを加える方法。ビヘイビアツリーが決め、ルールが確かめ、モデルは言葉だけを選びます。コーディングAIが読めるキット付き。(記事は英語)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

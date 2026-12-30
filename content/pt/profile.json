@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 moradores, um pedido de IA por noite",
-      "description": "A maioria dos projetos de IA paga a um modelo por um trabalho que código simples faz melhor. Oito erros comuns, as minhas soluções e o que medi numa aldeia viva. (Artigo em inglês)",
+      "title": "NPCs que decidem com uma árvore e falam com IA",
+      "description": "Junte IA aos NPCs de um jogo que já tem: uma árvore de comportamento decide, as regras verificam e o modelo só encontra as palavras. Com um kit que a sua IA de programação consegue ler. (Artigo em inglês)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

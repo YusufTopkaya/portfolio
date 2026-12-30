@@ -178,11 +178,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 kişi, gecede tek yapay zekâ isteği",
-      "description": "Çoğu proje, düz kodun daha iyi yaptığı işi yapay zekâya para ödeyerek yaptırıyor. Yaşayan bir köyden sekiz kural: her birini bugün kendi projende deneyebilirsin. (Yazı İngilizce)",
+      "title": "Kararı ağaç verir, yapay zekâ konuşur: oyununa akıllı NPC’ler",
+      "description": "Hazır oyunundaki NPC’lere yapay zekâ ekle: davranış ağacı karar verir, kurallar denetler, model yalnız sözü bulur. Kodlama yapay zekânın okuyacağı bir başlangıç paketiyle. (Yazı İngilizce)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

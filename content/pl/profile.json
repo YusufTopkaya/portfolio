@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 mieszkańców, jedno zapytanie do AI na noc",
-      "description": "Większość projektów AI płaci modelowi za pracę, którą zwykły kod wykonuje lepiej. Osiem częstych błędów, moje rozwiązania i pomiary z żyjącej wioski. (Artykuł po angielsku)",
+      "title": "NPC, którzy decydują drzewem, a mówią dzięki AI",
+      "description": "Dodaj AI do postaci NPC w grze, którą już masz: drzewo zachowań decyduje, reguły sprawdzają, a model szuka tylko słów. Z zestawem, który przeczyta Twoja AI do kodowania. (Artykuł po angielsku)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

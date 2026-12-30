@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 abitanti, una richiesta IA a notte",
-      "description": "La maggior parte dei progetti di IA paga un modello per un lavoro che il codice semplice fa meglio. Otto errori comuni, le mie soluzioni e ciò che ho misurato in un villaggio vivo. (Articolo in inglese)",
+      "title": "PNG che decidono con un albero e parlano con l’IA",
+      "description": "Aggiungi l’IA ai PNG di un gioco che hai già: un albero di comportamento decide, le regole controllano e il modello trova solo le parole. Con un kit che la tua IA di programmazione può leggere. (Articolo in inglese)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],

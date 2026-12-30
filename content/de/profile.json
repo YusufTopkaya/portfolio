@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "34 Dorfbewohner, eine KI-Anfrage pro Nacht",
-      "description": "Die meisten KI-Projekte bezahlen ein Modell für Arbeit, die einfacher Code besser erledigt. Acht häufige Fehler, meine Lösungen und Messwerte aus einem lebendigen Dorf. (Artikel auf Englisch)",
+      "title": "NPCs, die mit einem Baum entscheiden und mit KI sprechen",
+      "description": "KI für die NPCs eines Spiels, das es schon gibt: Ein Verhaltensbaum entscheidet, die Regeln prüfen, das Modell findet nur die Worte. Mit einem Startpaket, das deine Coding-KI lesen kann. (Artikel auf Englisch)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover-rules.jpg",
+      "imageUrl": "/images/meddlebury-cover.jpg",
       "slug": "dolakoy-village"
     }
   ],
