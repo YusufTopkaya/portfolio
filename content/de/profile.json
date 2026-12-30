@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Ein Dorf, das seine eigene Geschichte schreibt",
-      "description": "34 Dorfbewohner arbeiten, stimmen ab, leihen Geld, verlieben sich und sind nachtragend, ganz ohne Drehbuch. Wie die Regeln entscheiden, was die KI sagen darf und wie wenige Anfragen das braucht. (Artikel auf Englisch)",
+      "title": "34 Dorfbewohner, eine KI-Anfrage pro Nacht",
+      "description": "Die meisten KI-Projekte bezahlen ein Modell für Arbeit, die einfacher Code besser erledigt. Acht häufige Fehler, meine Lösungen und Messwerte aus einem lebendigen Dorf. (Artikel auf Englisch)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

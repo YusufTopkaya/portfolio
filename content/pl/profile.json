@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Wioska, która pisze własną historię",
-      "description": "34 mieszkańców pracuje, głosuje, pożycza, zakochuje się i chowa urazę bez scenariusza. Jak decydują reguły, co wolno powiedzieć AI i jak mało zapytań to wymaga. (Artykuł po angielsku)",
+      "title": "34 mieszkańców, jedno zapytanie do AI na noc",
+      "description": "Większość projektów AI płaci modelowi za pracę, którą zwykły kod wykonuje lepiej. Osiem częstych błędów, moje rozwiązania i pomiary z żyjącej wioski. (Artykuł po angielsku)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

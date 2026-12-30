@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Uma aldeia que escreve a própria história",
-      "description": "34 moradores trabalham, votam, pedem emprestado, apaixonam-se e guardam rancor sem roteiro. Como as regras decidem, o que a IA pode dizer e quão poucos pedidos isso exige. (Artigo em inglês)",
+      "title": "34 moradores, um pedido de IA por noite",
+      "description": "A maioria dos projetos de IA paga a um modelo por um trabalho que código simples faz melhor. Oito erros comuns, as minhas soluções e o que medi numa aldeia viva. (Artigo em inglês)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "A village that writes its own story",
-      "description": "34 villagers work, vote, borrow, fall in love and hold grudges without a script. How the rules decide, what the AI may say, and how few requests that takes.",
+      "title": "34 villagers, one AI request a night",
+      "description": "Most AI projects pay a model to do work that plain code does better. Eight common mistakes, what I do instead, and what I measured in a living village.",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

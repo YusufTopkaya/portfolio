@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "一座自己书写故事的村庄",
-      "description": "34位村民没有剧本，却会工作、投票、借钱、相爱、记仇。规则如何做决定，AI可以说什么，以及这只需要多少次请求。（英文文章）",
+      "title": "34位村民，每晚一次AI请求",
+      "description": "大多数AI项目花钱让模型去做普通代码更擅长的事。八个常见错误、我的做法，以及在一座活着的村庄里测得的结果。（英文文章）",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

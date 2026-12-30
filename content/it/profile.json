@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Un villaggio che scrive la propria storia",
-      "description": "34 abitanti lavorano, votano, chiedono prestiti, si innamorano e portano rancore senza copione. Come decidono le regole, cosa può dire l’IA e quante poche richieste servono. (Articolo in inglese)",
+      "title": "34 abitanti, una richiesta IA a notte",
+      "description": "La maggior parte dei progetti di IA paga un modello per un lavoro che il codice semplice fa meglio. Otto errori comuni, le mie soluzioni e ciò che ho misurato in un villaggio vivo. (Articolo in inglese)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

@@ -178,11 +178,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Kendi hikâyesini yazan köy",
-      "description": "34 köylü senaryosuz yaşıyor: çalışıyor, oy veriyor, borç alıyor, âşık oluyor, kin tutuyor. Kurallar nasıl karar veriyor, yapay zekâ neyi söyleyebiliyor ve bunun için neden bu kadar az istek yetiyor? (Yazı İngilizce)",
+      "title": "34 köylü, gecede tek yapay zekâ isteği",
+      "description": "Çoğu proje, düz kodun daha iyi yaptığı işi yapay zekâya para ödeyerek yaptırıyor. Yaşayan bir köyde sekiz yaygın hata, benim çözümüm ve ölçtüklerim. (Yazı İngilizce)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

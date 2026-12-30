@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Un pueblo que escribe su propia historia",
-      "description": "34 vecinos trabajan, votan, piden prestado, se enamoran y guardan rencor sin guion. Cómo deciden las reglas, qué puede decir la IA y qué pocas peticiones hacen falta. (Artículo en inglés)",
+      "title": "34 vecinos, una petición de IA por noche",
+      "description": "La mayoría de los proyectos de IA pagan a un modelo por un trabajo que el código normal hace mejor. Ocho errores comunes, mis soluciones y lo que medí en un pueblo vivo. (Artículo en inglés)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

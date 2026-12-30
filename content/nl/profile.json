@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "Een dorp dat zijn eigen verhaal schrijft",
-      "description": "34 dorpelingen werken, stemmen, lenen, worden verliefd en koesteren wrok zonder script. Hoe de regels beslissen, wat de AI mag zeggen en hoe weinig verzoeken dat kost. (Artikel in het Engels)",
+      "title": "34 dorpelingen, één AI-verzoek per nacht",
+      "description": "De meeste AI-projecten betalen een model voor werk dat gewone code beter doet. Acht veelgemaakte fouten, mijn oplossingen en wat ik mat in een levend dorp. (Artikel in het Engels)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],

@@ -184,11 +184,11 @@
   ],
   "blogPosts": [
     {
-      "title": "스스로 이야기를 쓰는 마을",
-      "description": "34명의 주민이 대본 없이 일하고, 투표하고, 돈을 빌리고, 사랑에 빠지고, 앙심을 품습니다. 규칙이 어떻게 결정하는지, AI가 무엇을 말할 수 있는지, 요청이 얼마나 적게 필요한지 다룹니다. (영문 글)",
+      "title": "주민 34명, AI 요청은 하룻밤에 한 번",
+      "description": "많은 AI 프로젝트가 일반 코드가 더 잘하는 일에 모델 비용을 냅니다. 흔한 실수 여덟 가지와 저의 해결책, 살아 있는 마을에서 측정한 결과입니다. (영문 글)",
       "blogUrl": "",
       "date": "2026-12-30",
-      "imageUrl": "/images/dolakoy-cover.png",
+      "imageUrl": "/images/dolakoy-cover-ai.png",
       "slug": "dolakoy-village"
     }
   ],
