@@ -182,7 +182,16 @@
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/66/9b/7b669bc1-d399-2bcd-ca43-e54be6e9c836/AppIcon-0-1x_U007emarketing-0-7-0-0-85-220-0.png/460x0w.webp"
     }
   ],
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "title": "Un village qui écrit sa propre histoire",
+      "description": "34 villageois travaillent, votent, empruntent, tombent amoureux et gardent rancune sans scénario. Comment les règles décident, ce que l’IA a le droit de dire et combien peu de requêtes il faut. (Article en anglais)",
+      "blogUrl": "",
+      "date": "2026-12-30",
+      "imageUrl": "/images/dolakoy-cover.png",
+      "slug": "dolakoy-village"
+    }
+  ],
   "socialLinks": [
     {
       "name": "LinkedIn",

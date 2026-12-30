@@ -176,7 +176,16 @@
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/66/9b/7b669bc1-d399-2bcd-ca43-e54be6e9c836/AppIcon-0-1x_U007emarketing-0-7-0-0-85-220-0.png/460x0w.webp"
     }
   ],
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "title": "Kendi hikâyesini yazan köy",
+      "description": "34 köylü senaryosuz yaşıyor: çalışıyor, oy veriyor, borç alıyor, âşık oluyor, kin tutuyor. Kurallar nasıl karar veriyor, yapay zekâ neyi söyleyebiliyor ve bunun için neden bu kadar az istek yetiyor? (Yazı İngilizce)",
+      "blogUrl": "",
+      "date": "2026-12-30",
+      "imageUrl": "/images/dolakoy-cover.png",
+      "slug": "dolakoy-village"
+    }
+  ],
   "socialLinks": [
     {
       "name": "LinkedIn",

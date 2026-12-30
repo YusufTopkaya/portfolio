@@ -182,7 +182,16 @@
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/66/9b/7b669bc1-d399-2bcd-ca43-e54be6e9c836/AppIcon-0-1x_U007emarketing-0-7-0-0-85-220-0.png/460x0w.webp"
     }
   ],
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "title": "Ein Dorf, das seine eigene Geschichte schreibt",
+      "description": "34 Dorfbewohner arbeiten, stimmen ab, leihen Geld, verlieben sich und sind nachtragend, ganz ohne Drehbuch. Wie die Regeln entscheiden, was die KI sagen darf und wie wenige Anfragen das braucht. (Artikel auf Englisch)",
+      "blogUrl": "",
+      "date": "2026-12-30",
+      "imageUrl": "/images/dolakoy-cover.png",
+      "slug": "dolakoy-village"
+    }
+  ],
   "socialLinks": [
     {
       "name": "LinkedIn",

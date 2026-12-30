@@ -182,7 +182,16 @@
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/66/9b/7b669bc1-d399-2bcd-ca43-e54be6e9c836/AppIcon-0-1x_U007emarketing-0-7-0-0-85-220-0.png/460x0w.webp"
     }
   ],
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "title": "一座自己书写故事的村庄",
+      "description": "34位村民没有剧本，却会工作、投票、借钱、相爱、记仇。规则如何做决定，AI可以说什么，以及这只需要多少次请求。（英文文章）",
+      "blogUrl": "",
+      "date": "2026-12-30",
+      "imageUrl": "/images/dolakoy-cover.png",
+      "slug": "dolakoy-village"
+    }
+  ],
   "socialLinks": [
     {
       "name": "LinkedIn",

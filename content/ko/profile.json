@@ -182,7 +182,16 @@
       "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7b/66/9b/7b669bc1-d399-2bcd-ca43-e54be6e9c836/AppIcon-0-1x_U007emarketing-0-7-0-0-85-220-0.png/460x0w.webp"
     }
   ],
-  "blogPosts": [],
+  "blogPosts": [
+    {
+      "title": "스스로 이야기를 쓰는 마을",
+      "description": "34명의 주민이 대본 없이 일하고, 투표하고, 돈을 빌리고, 사랑에 빠지고, 앙심을 품습니다. 규칙이 어떻게 결정하는지, AI가 무엇을 말할 수 있는지, 요청이 얼마나 적게 필요한지 다룹니다. (영문 글)",
+      "blogUrl": "",
+      "date": "2026-12-30",
+      "imageUrl": "/images/dolakoy-cover.png",
+      "slug": "dolakoy-village"
+    }
+  ],
   "socialLinks": [
     {
       "name": "LinkedIn",
