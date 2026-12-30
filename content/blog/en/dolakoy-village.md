@@ -157,7 +157,7 @@ When the money is gone or the model is silent, people say written lines.
 
 ## A village that does not wait for you
 
-Everything from here on is about [Meddlebury](https://koy.yusuftopkaya.com), and none of it is needed for the kit.
+This part is about [Meddlebury](https://koy.yusuftopkaya.com). You need none of it for the kit.
 
 ![The DVD cover of Meddlebury. Front: a patchwork star, the village church, people on the green and the line Everyone knows everything. Back: five scenes from the village.](/images/meddlebury-dvd-cover.webp)
 
