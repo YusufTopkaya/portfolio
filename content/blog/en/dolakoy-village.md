@@ -165,15 +165,23 @@ This part is about [Meddlebury](https://koy.yusuftopkaya.com). You need none of 
 
 Nobody has to talk to the villagers. They get hungry, open the shop, lend money, vote, quarrel and make up. The village only stands still when no player is connected.
 
+![The same view of the village green at 07:43, 09:33, 16:53 and 22:30. People cross it on errands, meet in the afternoon and go home at night, except Jamie.](/videos/meddlebury-alone.mp4)
+
+*One day in one run. The player stands behind a house and does nothing. I chose four moments when people cross the green, but I placed nobody.*
+
 News has to be carried. Somebody sees something, walks over and tells the next person, and sometimes a detail is added on the way. Nobody tells it while the person it is about can hear. I let four villages run for a week each and touched nothing. Of 125 pieces of news, none reached the people it was about within a day. One reached all 32 others.
 
-<!-- VIDEO ![Fanny sees two men shouting, tells Hattie, and Hattie tells Ray a slightly bigger version at the shop.](/videos/meddlebury-gossip.mp4) -->
+![Fanny sees two men shouting in the road at 10:15. She tells Hattie at the bakery. At 11:03 Hattie tells Ray at the shop, and now three people are said to have seen it.](/videos/meddlebury-gossip.mp4)
 
-<!-- VIDEO ![Two men hear the same news at the pub. Duncan gets up angrily, Ernest smiles into his cup.](/videos/meddlebury-two-people.mp4) -->
+*I started the quarrel, sent Fanny to Hattie and Hattie to Ray, and tried other dice until somebody added a detail. That happens in about one telling in seven. Who knows what, and the words "and three people saw it", came from the rules.*
+
+The same news does not mean the same to everybody:
+
+![Ken tells Zoe that he likes her, in front of the pub. At the table Duncan, who loves her, gets angry and walks over. Ernest, who loves gossip, smiles.](/videos/meddlebury-two-people.mp4)
+
+*I seated the two men, raised Duncan's love for Zoe and started Ken's confession. The rules chose the two reactions. No model was asked.*
 
 Too much can happen as well. A small director makes big events wait for each other, and each kind has a first possible day. With it, the four villages had no fistfight in 28 days. Without it they had three, two of them on the first day. That is a small sample. What the player starts is never held back.
-
-<!-- VIDEO ![The same view of the village at four times of day: doors open, people work, the pub fills, the lights go out.](/videos/meddlebury-alone.mp4) -->
 
 ### Who hit me, and why?
 
