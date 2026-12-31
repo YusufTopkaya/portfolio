@@ -196,6 +196,31 @@ I took one evening and played it in 30 pairs. Each pair got new dice, the same f
 
 Duncan is in love with Zoe, so he is the obvious suspect. He never touched the player. In 15 of the evenings it was Ray, her father. After one evening and a guess, I would have changed the wrong rule. This is one village and one evening, so it says nothing about other rumours.
 
+### When the world gets bigger than the phone
+
+You used to see a dark screen between the village and the towns. Now you can get into a car and drive there:
+
+![A blue car on a two-lane country road, seen from behind. A cabbage field on the left, a petrol station with the sign Vale Petrol on the right, hills far away.](/images/meddlebury-road.webp)
+
+*The road between the village and the towns, in the English version. I placed the car for the picture.*
+
+A bigger world is easy to build and easy to make slow. So a fixed tour of about one minute runs inside the game and writes down every frame. This is the tour on my own phone, a Galaxy S24 FE:
+
+| Place | Frames per second | Longest frame |
+| --- | --- | --- |
+| village green | 59.9 | 33 ms |
+| driving in a town | 59.9 | 33 ms |
+| driving on the open road | 59.9 | 33 ms |
+| the market of another town | 59.6 | 50 ms |
+
+**That is one phone, a fairly strong one, with the simple graphics that phones get.** I have not measured a weak phone.
+
+Three things were wrong on the way:
+
+- **The game froze when you entered a town.** The whole town went to the graphics chip in one frame, and that frame took 616 ms. Now it goes in small pieces while nothing else happens. A jump to another place still takes 200 ms, which is more than I want. On the road there is no jump.
+- **Villagers thought too long about their way.** The path search stored a cost with fewer digits than it compared, so an equally good way looked a little better, again and again. In four villages, three days each, 84 steps of the village took longer than 25 ms. After the repair there were none.
+- **Two polite drivers locked a car in.** A tractor and a van both stopped to let the player pass, one in each lane, and he stood sideways between them. A robot driver found it. In its last four runs it made 170 trips and arrived every time.
+
 ### Seven people, seven stories, one village
 
 Up to seven people live in the same village at the same time. They share the clock, the weather and the villagers. But each of them has a house, money, a job, secrets, and a different name with every villager. You can be shopping in town while a friend stands on the green. Somebody who joins late gets a little help to catch up. And there are four roads to follow, so one of you may end as mayor, one as a big landowner, one with a family and one as a smuggler.
@@ -271,6 +296,6 @@ Meddlebury has no such file. There it is one long function that asks 48 smaller 
 
 **About the secrets test.** It ran each evening at 18:00 for every adult and changed rumours, debts, hidden love, secret meetings, money and memories, one at a time. The question was always what the person knows about somebody. The 47 leaks were 37 of love, 9 of debts and 1 of money. To see that the test sees anything, I also counted people who did know: there the prompt changed in 3,721 of 4,833 checks. Nearly all the others are rumours, because I counted the person a rumour is about as knowing it, and because old news drops out of the few memories a prompt carries. The kit's test changed the prompt in all 684 such checks. After the repairs a prompt has 11,063 characters on average. The 83 facts that a person does not know would add about as much again.
 
-**Time.** On a shared 2.1 GHz server, one step of the kit with 35 people took 0.17 ms of processor time on average. **No phone was measured.**
+**Time.** On a shared 2.1 GHz server, one step of the kit with 35 people took 0.17 ms of processor time on average. **I did not measure the kit on a phone.**
 
 If you try it, write to me on [LinkedIn](https://www.linkedin.com/in/yusuftopkaya) and tell me what your first NPC did. I build this with Claude Code, which is a co-author on the commits.
