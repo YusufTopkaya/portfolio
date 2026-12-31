@@ -159,10 +159,6 @@ When the money is gone or the model is silent, people say written lines.
 
 This part is about [Meddlebury](https://koy.yusuftopkaya.com). You need none of it for the kit.
 
-![The DVD cover of Meddlebury. Front: a patchwork star, the village church, people on the green and the line Everyone knows everything. Back: five scenes from the village.](/images/meddlebury-dvd-cover.webp)
-
-*I made it a DVD cover. There is no DVD: it runs in the browser.*
-
 Nobody has to talk to the villagers. They get hungry, open the shop, lend money, vote, quarrel and make up. The village only stands still when no player is connected.
 
 ![The same view of the village green at 07:43, 09:33, 16:53 and 22:30. People cross it on errands, meet in the afternoon and go home at night, except Jamie.](/videos/meddlebury-alone.mp4)
